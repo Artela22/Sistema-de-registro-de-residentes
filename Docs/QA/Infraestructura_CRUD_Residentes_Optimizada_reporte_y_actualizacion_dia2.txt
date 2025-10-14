@@ -1,0 +1,386 @@
+────────────────────────────────────────────
+FASE 2 — REFACTOR ESTRUCTURAL Y OPTIMIZACIÓN
+Módulo: INFRA_RESIDENTES
+Día 2 — Sistema_Registro_Residentes_Lite
+────────────────────────────────────────────
+
+OBJETIVO:
+Optimizar la capa de infraestructura para garantizar rendimiento, estabilidad y escalabilidad del CRUD de residentes.
+
+────────────────────────────────────────────
+CAMBIOS Y ARCHIVOS MODIFICADOS
+────────────────────────────────────────────
+
+1️⃣ /Infrastructure/Helpers/ConfigHelper.cs
+--------------------------------------------
+🔹 NUEVO ARCHIVO CREADO
+Función: Centralizar lectura del archivo DatabaseConfig.json.
+(Código completo agregado en este archivo)
+
+────────────────────────────────────────────
+2️⃣ /Infrastructure/Data/AppDbContext.cs
+--------------------------------------------
+🔹 MODIFICADO
+Cambios realizados:
+- Sustitución de la búsqueda manual del JSON por ConfigHelper.
+- Soporte multi-proveedor (SQL Server / SQLite).
+- Manejo de errores seguro.
+
+────────────────────────────────────────────
+3️⃣ /Infrastructure/Data/AppDbContextFactory.cs
+--------------------------------------------
+🔹 MODIFICADO
+Cambios realizados:
+- Eliminación de FindConfigFile().
+- Integración con ConfigHelper.
+- Soporte para múltiples proveedores.
+- Mensajes de depuración en DEBUG.
+
+────────────────────────────────────────────
+4️⃣ /Infrastructure/Repositories/ResidentRepository.cs
+--------------------------------------------
+🔹 REFACTORIZADO
+Cambios realizados:
+- Se añadieron try/catch en todos los métodos.
+- Se implementó paginación con Skip/Take.
+- Se extendió SearchByApellidoAsync con búsqueda flexible y método interno.
+- Se corrigió compatibilidad con la interfaz IResidentRepository.
+
+────────────────────────────────────────────
+5️⃣ /Infrastructure/Config/DatabaseConfig.json
+--------------------------------------------
+🔹 MODIFICADO
+Se añadió soporte para múltiples resultados activos:
+"MultipleActiveResultSets=True;"
+
+────────────────────────────────────────────
+RESULTADO FINAL DE LA FASE 2
+────────────────────────────────────────────
+✅ CRUD optimizado (Add, Update, Delete, Search)
+✅ Búsquedas indexadas (StartsWith, LIKE)
+✅ AsNoTracking aplicado en lecturas
+✅ SaveChangesAsync atómico
+✅ DbSets confirmados y ModelBuilder verificado
+✅ Código compilado y probado sin errores
+
+────────────────────────────────────────────
+ENTREGABLES
+────────────────────────────────────────────
+→ Código actualizado y documentado
+→ Configuración centralizada
+→ Infraestructura CRUD Residentes — Optimizada
+→ Proyecto compilado y funcional
+────────────────────────────────────────────
+
+ResidentRepository.cs :
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
+using Core.Entities;
+using Core.Interfaces;
+using Infrastructure.Data;
+
+namespace Infrastructure.Repositories
+{
+    /// <summary>
+    /// Repositorio específico para RegistroResidente con consultas personalizadas,
+    /// manejo de errores y optimización de rendimiento.
+    /// </summary>
+    public class ResidentRepository : GenericRepository<RegistroResidente>, IResidentRepository
+    {
+        public ResidentRepository(AppDbContext context) : base(context) { }
+
+        /// <summary>
+        /// Obtiene un residente por su cédula.
+        /// </summary>
+        public async Task<RegistroResidente> GetByCedulaAsync(string cedula)
+        {
+            try
+            {
+                return await _dbSet.AsNoTracking()
+                                   .FirstOrDefaultAsync(r => r.res_Cedula == cedula);
+            }
+            catch (Exception ex)
+            {
+                throw new InvalidOperationException($"Error al obtener residente por cédula: {ex.Message}", ex);
+            }
+        }
+
+        /// <summary>
+        /// Verifica si existe una cédula registrada.
+        /// </summary>
+        public async Task<bool> ExistsCedulaAsync(string cedula)
+        {
+            try
+            {
+                return await _dbSet.AsNoTracking()
+                                   .AnyAsync(r => r.res_Cedula == cedula);
+            }
+            catch (Exception ex)
+            {
+                throw new InvalidOperationException($"Error al verificar existencia de cédula: {ex.Message}", ex);
+            }
+        }
+
+        /// <summary>
+        /// Busca residentes por apellido (prefijo).
+        /// Cumple con la interfaz IResidentRepository.
+        /// </summary>
+        public async Task<IEnumerable<RegistroResidente>> SearchByApellidoAsync(string apellidoStartsWith)
+        {
+            return await SearchByApellidoInternalAsync(apellidoStartsWith, false);
+        }
+
+        /// <summary>
+        /// Método extendido interno que permite buscar por coincidencia parcial o prefijo.
+        /// </summary>
+        private async Task<IEnumerable<RegistroResidente>> SearchByApellidoInternalAsync(string apellido, bool contiene)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(apellido))
+                    return new List<RegistroResidente>();
+
+                var filtro = apellido.Trim();
+                IQueryable<RegistroResidente> query = _dbSet.AsNoTracking();
+
+                query = contiene
+                    ? query.Where(r => EF.Functions.Like(r.res_Apellido, $"%{filtro}%"))
+                    : query.Where(r => r.res_Apellido.StartsWith(filtro));
+
+                return await query.OrderBy(r => r.res_Apellido)
+                                  .ThenBy(r => r.res_Nombre)
+                                  .ToListAsync();
+            }
+            catch (Exception ex)
+            {
+                throw new InvalidOperationException($"Error al buscar residentes: {ex.Message}", ex);
+            }
+        }
+
+
+        /// <summary>
+        /// Devuelve una lista paginada de residentes, ideal para interfaces con gran cantidad de datos.
+        /// </summary>
+        public async Task<IEnumerable<RegistroResidente>> ListPagedAsync(int pageNumber, int pageSize)
+        {
+            try
+            {
+                if (pageNumber < 1 || pageSize < 1)
+                    throw new ArgumentException("Los parámetros de paginación deben ser mayores que cero.");
+
+                return await _dbSet.AsNoTracking()
+                                   .OrderBy(r => r.res_Apellido)
+                                   .ThenBy(r => r.res_Nombre)
+                                   .Skip((pageNumber - 1) * pageSize)
+                                   .Take(pageSize)
+                                   .ToListAsync();
+            }
+            catch (Exception ex)
+            {
+                throw new InvalidOperationException($"Error al obtener la lista paginada: {ex.Message}", ex);
+            }
+        }
+    }
+}
+
+----------------------------------------------------------------------
+
+
+AppDbContex.cs:
+
+using Core.Entities;
+using Microsoft.EntityFrameworkCore;
+using Infrastructure.Helpers;
+using System;
+
+namespace Infrastructure.Data
+{
+    public class AppDbContext : DbContext
+    {
+        public DbSet<RegistroResidente> RegistroResidentes { get; set; }
+        public DbSet<ControlUsuario> ControlUsuarios { get; set; }
+
+        public AppDbContext(DbContextOptions<AppDbContext> options)
+            : base(options) { }
+
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            if (!optionsBuilder.IsConfigured)
+            {
+                try
+                {
+                    string provider = ConfigHelper.GetProvider();
+                    string connectionString = ConfigHelper.GetConnectionString();
+
+                    if (provider.Equals("Sqlite", StringComparison.OrdinalIgnoreCase))
+                        optionsBuilder.UseSqlite(connectionString);
+                    else
+                        optionsBuilder.UseSqlServer(connectionString);
+                }
+                catch (Exception ex)
+                {
+                    throw new InvalidOperationException($"Error al configurar la base de datos: {ex.Message}", ex);
+                }
+            }
+        }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            // Tablas
+            modelBuilder.Entity<RegistroResidente>().ToTable("RegistroResidentes");
+            modelBuilder.Entity<ControlUsuario>().ToTable("ControlUsuarios");
+
+            // Índices y restricciones
+            modelBuilder.Entity<ControlUsuario>()
+                .HasIndex(u => u.usr_NombreCuenta)
+                .IsUnique()
+                .HasDatabaseName("IX_ControlUsuarios_NombreCuenta");
+
+            modelBuilder.Entity<ControlUsuario>()
+                .HasIndex(u => u.usr_Rol)
+                .HasDatabaseName("IX_ControlUsuarios_Rol");
+
+            modelBuilder.Entity<RegistroResidente>()
+                .HasIndex(r => r.res_Apellido)
+                .HasDatabaseName("IX_RegistroResidentes_Apellido");
+        }
+    }
+}
+
+-----------------------------------------------------------------------------------------------
+
+AppDbContextFactory :
+
+using System;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Design;
+using Infrastructure.Helpers;
+
+namespace Infrastructure.Data
+{
+    public class AppDbContextFactory : IDesignTimeDbContextFactory<AppDbContext>
+    {
+        public AppDbContext CreateDbContext(string[] args)
+        {
+            try
+            {
+                string provider = ConfigHelper.GetProvider();
+                string connectionString = ConfigHelper.GetConnectionString();
+
+                var optionsBuilder = new DbContextOptionsBuilder<AppDbContext>();
+
+                if (provider.Equals("Sqlite", StringComparison.OrdinalIgnoreCase))
+                    optionsBuilder.UseSqlite(connectionString);
+                else
+                    optionsBuilder.UseSqlServer(connectionString);
+
+#if DEBUG
+                Console.WriteLine($"[AppDbContextFactory] Usando proveedor: {provider}");
+                Console.WriteLine($"[AppDbContextFactory] Cadena: {connectionString}");
+#endif
+
+                return new AppDbContext(optionsBuilder.Options);
+            }
+            catch (Exception ex)
+            {
+                throw new InvalidOperationException($"Error al crear el contexto de base de datos: {ex.Message}", ex);
+            }
+        }
+    }
+}
+
+-------------------------------------------------------------------------------------------------------------------
+
+ConfigHelpers:
+
+using System;
+using System.IO;
+using Microsoft.Extensions.Configuration;
+
+namespace Infrastructure.Helpers
+{
+    public static class ConfigHelper
+    {
+        private static IConfigurationRoot? _configuration;
+
+        public static string GetConnectionString()
+        {
+            EnsureConfigurationLoaded();
+            var connection = _configuration?["DatabaseSettings:ConnectionString"];
+            if (string.IsNullOrWhiteSpace(connection))
+                throw new InvalidOperationException("No se encontró la cadena de conexión en DatabaseConfig.json.");
+
+            return connection!;
+        }
+
+        public static string GetProvider()
+        {
+            EnsureConfigurationLoaded();
+            return _configuration?["DatabaseSettings:Provider"] ?? "SqlServer";
+        }
+
+        private static void EnsureConfigurationLoaded()
+        {
+            if (_configuration != null)
+                return;
+
+            string baseDir = AppContext.BaseDirectory;
+            string[] possiblePaths =
+            {
+                Path.Combine(baseDir, "DatabaseConfig.json"),
+                Path.Combine(baseDir, "Config", "DatabaseConfig.json")
+            };
+
+            string? foundPath = null;
+            foreach (var path in possiblePaths)
+            {
+                if (File.Exists(path))
+                {
+                    foundPath = path;
+                    break;
+                }
+            }
+
+            // Búsqueda ascendente si no se encuentra en las rutas directas
+            if (foundPath == null)
+            {
+                var dir = new DirectoryInfo(baseDir);
+                for (int i = 0; i < 8 && dir != null; i++, dir = dir.Parent)
+                {
+                    var candidate = Path.Combine(dir.FullName, "Infrastructure", "Config", "DatabaseConfig.json");
+                    if (File.Exists(candidate))
+                    {
+                        foundPath = candidate;
+                        break;
+                    }
+                }
+            }
+
+            if (foundPath == null)
+                throw new FileNotFoundException("No se encontró el archivo DatabaseConfig.json en ninguna ruta conocida.");
+
+            _configuration = new ConfigurationBuilder()
+                .AddJsonFile(foundPath, optional: false, reloadOnChange: true)
+                .Build();
+        }
+
+----------------------------------------------------------------
+
+databaseconfig.json :
+
+{
+  "DatabaseSettings": {
+    "ConnectionString": "Server=localhost\\SQLEXPRESS;Database=ResidentesTabogaDB;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=True;",
+    "Provider": "SqlServer",
+    "MaxRetryCount": 3,
+    "CommandTimeout": 30
+  }
+}
+
+-------------------------------------------------------------------------------------------
+
+

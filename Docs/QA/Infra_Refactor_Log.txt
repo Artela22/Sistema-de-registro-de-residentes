@@ -1,0 +1,22 @@
+────────────────────────────────────────────
+PLAN DE REFACTOR Y OPTIMIZACIÓN — INFRA_RESIDENTES
+────────────────────────────────────────────
+1. Crear Helpers/ConfigHelper.cs
+   - Centralizar lectura de DatabaseConfig.json.
+────────────────────────────────────────────
+2. Refactor AppDbContext.cs
+   - Reemplazar búsqueda manual por ConfigHelper.GetConnectionString().
+────────────────────────────────────────────
+3. Refactor AppDbContextFactory.cs
+   - Usar ConfigHelper y soportar Provider SQL/SQLite.
+────────────────────────────────────────────
+4. Mejorar ResidentRepository.cs
+   - Añadir try/catch, búsqueda flexible, paginación.
+────────────────────────────────────────────
+5. Actualizar DatabaseConfig.json
+   - Agregar MultipleActiveResultSets=True.
+────────────────────────────────────────────
+6. Documentar cambios en este archivo.
+────────────────────────────────────────────
+Resultado esperado:
+Infraestructura segura, limpia y lista para sincronización nube.

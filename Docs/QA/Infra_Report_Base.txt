@@ -1,0 +1,23 @@
+────────────────────────────────────────────
+AUDITORÍA TÉCNICA — MÓDULO INFRA_RESIDENTES
+────────────────────────────────────────────
+1. AppDbContext.cs
+→ Contexto principal EF Core. Gestiona entidades y configuración.
+→ Mejora sugerida: usar AppContext.BaseDirectory y centralizar JSON.
+────────────────────────────────────────────
+2. AppDbContextFactory.cs
+→ Crea el contexto en tiempo de diseño y ejecución.
+→ Mejora sugerida: delegar la lectura de config a un helper común.
+────────────────────────────────────────────
+3. ResidentRepository.cs
+→ CRUD específico de RegistroResidente. Consultas optimizadas.
+→ Mejora: agregar try/catch, paginación y búsquedas flexibles.
+────────────────────────────────────────────
+4. DatabaseConfig.json
+→ Configuración correcta. Añadir MultipleActiveResultSets=True.
+────────────────────────────────────────────
+5. Migraciones
+→ InitialCreate y Add_AuthAndResident_Indexes coherentes.
+────────────────────────────────────────────
+Conclusión general:
+Infraestructura estable, lista para optimización.

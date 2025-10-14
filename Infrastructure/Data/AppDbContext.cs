@@ -1,7 +1,7 @@
 using Core.Entities;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
-using System.IO;
+using Infrastructure.Helpers;
+using System;
 
 namespace Infrastructure.Data
 {
@@ -17,16 +17,20 @@ namespace Infrastructure.Data
         {
             if (!optionsBuilder.IsConfigured)
             {
-                // Buscar el archivo desde la raíz de la solución
-                var basePath = Path.GetFullPath(Path.Combine(Directory.GetCurrentDirectory(), ".."));
-                var configPath = Path.Combine(basePath, "Infrastructure", "Config", "DatabaseConfig.json");
+                try
+                {
+                    string provider = ConfigHelper.GetProvider();
+                    string connectionString = ConfigHelper.GetConnectionString();
 
-                var config = new ConfigurationBuilder()
-                    .AddJsonFile(configPath, optional: false)
-                    .Build();
-
-                var connectionString = config["DatabaseSettings:ConnectionString"];
-                optionsBuilder.UseSqlServer(connectionString);
+                    if (provider.Equals("Sqlite", StringComparison.OrdinalIgnoreCase))
+                        optionsBuilder.UseSqlite(connectionString);
+                    else
+                        optionsBuilder.UseSqlServer(connectionString);
+                }
+                catch (Exception ex)
+                {
+                    throw new InvalidOperationException($"Error al configurar la base de datos: {ex.Message}", ex);
+                }
             }
         }
 
