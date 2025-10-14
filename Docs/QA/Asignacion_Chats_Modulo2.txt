@@ -1,0 +1,108 @@
+ASIGNACIÓN DE CHATS — MÓDULO 2
+Sistema_Registro_Residentes_Lite
+-----------------------------------------
+Objetivo general:
+Implementar el módulo de CRUD de Residentes y la interfaz WPF correspondiente, manteniendo la arquitectura MVVM e integrando la lógica con la base de datos local.
+
+Duración estimada: 4–5 días (Día 2–6)
+Estado de partida: Módulo 1 (Login + Auth + Base de datos) completado.
+
+-----------------------------------------
+CHAT #1 — CORE_RESIDENTES
+Rol: Lógica de negocio y validaciones del CRUD.
+Rutas:
+  - /Core/Services/
+  - /Core/Interfaces/
+  - /Core/Helpers/
+Archivos que gestionará:
+  - ResidentService.cs (expansión completa del CRUD)
+  - IResidentService.cs
+  - ValidationHelper.cs (nuevo)
+  - ResidenteDTO.cs (nuevo)
+Responsabilidades:
+  - Crear/editar/eliminar/buscar residentes.
+  - Validar campos (cédula, correo, teléfono, duplicados).
+  - Manejar excepciones y devolver mensajes coherentes.
+  - Integrar AuthService para filtrar operaciones por usuario activo.
+
+-----------------------------------------
+CHAT #2 — INFRA_RESIDENTES
+Rol: Persistencia y control de migraciones para residentes.
+Rutas:
+  - /Infrastructure/Data/
+  - /Infrastructure/Repositories/
+  - /Infrastructure/Config/
+Archivos que gestionará:
+  - AppDbContext.cs
+  - ResidentRepository.cs
+  - DatabaseConfig.json
+  - Migrations/*
+Responsabilidades:
+  - Implementar consultas y búsquedas optimizadas.
+  - Controlar índices y relaciones.
+  - Verificar conexión con base local y futura nube.
+  - Mantener integridad de datos en CRUD.
+
+-----------------------------------------
+CHAT #3 — UI_RESIDENTES_WPF
+Rol: Interfaz visual del módulo (MVVM completo).
+Rutas:
+  - /Presentation.Wpf/Views/
+  - /Presentation.Wpf/ViewModels/
+  - /Presentation.Wpf/Resources/
+Archivos que gestionará:
+  - ResidentListView.xaml
+  - ResidentFormView.xaml
+  - ResidentListVM.cs
+  - ResidentFormVM.cs
+  - styles.xaml
+Responsabilidades:
+  - Crear la interfaz de lista y formulario de residentes.
+  - Conectar comandos CRUD al ResidentService.
+  - Aplicar diseño limpio y responsive.
+  - Agregar validaciones visuales y alertas.
+
+-----------------------------------------
+CHAT #4 — NAVEGACION_UI
+Rol: Flujo entre pantallas (Login → CRUD → Configuración futura).
+Rutas:
+  - /Presentation.Wpf/
+Archivos que gestionará:
+  - MainWindow.xaml
+  - MainWindow.xaml.cs
+  - App.xaml.cs
+Responsabilidades:
+  - Implementar navegación entre Login y módulo de residentes.
+  - Control de roles (Admin / Guardia).
+  - Preparar estructura modular para futuras vistas.
+
+-----------------------------------------
+CHAT #5 — QA_DOCS_RESIDENTES
+Rol: Control de calidad y documentación del módulo.
+Rutas:
+  - /Docs/
+Archivos que gestionará:
+  - Manual_Usuario.pdf
+  - Manual_Tecnico.pdf
+  - QA_Report_Modulo2.txt
+  - CHANGELOG.md
+Responsabilidades:
+  - Probar CRUD completo.
+  - Documentar funcionamiento técnico y de usuario.
+  - Registrar incidencias y soluciones.
+  - Validar integración completa del módulo.
+
+-----------------------------------------
+ORDEN DE DESARROLLO RECOMENDADO
+1️⃣ CORE_RESIDENTES — lógica y validaciones.
+2️⃣ INFRA_RESIDENTES — base de datos y repositorios.
+3️⃣ UI_RESIDENTES_WPF — vistas y viewmodels.
+4️⃣ NAVEGACION_UI — flujo entre pantallas.
+5️⃣ QA_DOCS_RESIDENTES — pruebas y documentación.
+
+-----------------------------------------
+Resultado esperado al finalizar el Módulo 2:
+✅ CRUD funcional y estable de residentes.
+✅ Interfaz visual con navegación por roles.
+✅ Integración completa entre UI, Core e Infraestructura.
+✅ Documentación y pruebas terminadas.

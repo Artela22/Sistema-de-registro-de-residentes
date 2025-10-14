@@ -1,0 +1,242 @@
+SISTEMA_REGISTRO_RESIDENTES_LITE — DÍA 1 (AUTH + BASE)
+
+= SOLUCIÓN / ESTRUCTURA
+- Core/
+- Infrastructure/
+- Presentation/
+
+========================================================
+CORE
+========================================================
+
+[Core/Entities/ControlUsuario.cs]
+- Propiedades:
+  - int usr_Id
+  - string usr_NombreCuenta
+  - string usr_ClaveHash
+  - string usr_Rol
+  - bool usr_Activo (default true)
+
+[Core/Entities/RegistroResidente.cs]
+- Propiedades (PK = res_Cedula):
+  - string res_Cedula
+  - string res_Nombre
+  - string res_Apellido
+  - string res_Direccion
+  - string res_Telefono
+  - string res_Correo
+  - string res_Observaciones
+  - DateTime res_FechaRegistro (default DateTime.Now)
+
+[Core/DTOs/LoginDTO.cs]
+- Propiedades:
+  - string NombreCuenta
+  - string Password
+
+[Core/Helpers/PasswordHelper.cs]
+- Métodos:
+  - string HashPassword(string plain)
+  - bool VerifyPassword(string plain, string hash)
+
+[Core/Interfaces/IRepository.cs] (genérico)
+- Métodos (representativos; nombres pueden variar según tu implementación):
+  - Task AddAsync(T entity)
+  - void Update(T entity)
+  - void Delete(T entity)
+  - Task<int> SaveChangesAsync()
+
+[Core/Interfaces/IUserRepository.cs]
+- Métodos:
+  - Task<ControlUsuario?> GetByIdIntAsync(int id)
+  - Task<ControlUsuario?> GetByNombreCuentaAsync(string nombreCuenta)
+  - Task<bool> ExistsNombreCuentaAsync(string nombreCuenta)
+  - Task AddAsync(ControlUsuario u)
+  - void Update(ControlUsuario u)
+  - Task<int> SaveChangesAsync()
+
+[Core/Interfaces/IResidentRepository.cs]
+- Métodos:
+  - Task<RegistroResidente?> GetByCedulaAsync(string cedula)
+  - Task<bool> ExistsCedulaAsync(string cedula)
+  - Task<IEnumerable<RegistroResidente>> SearchByApellidoAsync(string apellidoStartsWith)
+  - Task AddAsync(RegistroResidente r)
+  - void Update(RegistroResidente r)
+  - void Delete(RegistroResidente r)
+  - Task<int> SaveChangesAsync()
+
+[Core/Interfaces/IAuthService.cs]
+- Métodos:
+  - Task<(bool Ok, ControlUsuario? Usuario, string? Error)> LoginAsync(string nombreCuenta, string password)
+  - Task<bool> CrearUsuarioAsync(string nombreCuenta, string password, string rol, bool activo = true)
+  - Task<bool> CambiarPasswordAsync(int userId, string passwordNueva)
+  - Task<bool> SetActivoAsync(int userId, bool activo)
+
+[Core/Interfaces/IResidentService.cs]
+- Métodos:
+  - Task<IEnumerable<RegistroResidente>> ListarAsync()
+  - Task<RegistroResidente?> ObtenerPorCedulaAsync(string cedula)
+  - Task<IEnumerable<RegistroResidente>> BuscarPorApellidoAsync(string apellidoPrefix)
+  - Task<bool> CrearAsync(RegistroResidente residente)
+  - Task<bool> ActualizarAsync(RegistroResidente residente)
+  - Task<bool> EliminarAsync(string cedula)
+
+[Core/Services/AuthService.cs]
+- Campos:
+  - private readonly IUserRepository _users
+- Métodos (con try/catch):
+  - LoginAsync(...) → usa PasswordHelper.VerifyPassword
+  - CrearUsuarioAsync(...) → usa PasswordHelper.HashPassword y _users.Add/SaveChanges
+  - CambiarPasswordAsync(int userId, ...) → _users.GetByIdIntAsync / Update / SaveChanges
+  - SetActivoAsync(int userId, bool) → _users.GetByIdIntAsync / Update / SaveChanges
+  - private static string Normalize(string? s)
+- ENLACES:
+  - Llamado desde Presentation/MainWindow.xaml.cs (a través de LoginViewModel)
+  - Usado en siembra temporal (App.xaml.cs) — ya comentado/eliminado
+
+[Core/Services/ResidentService.cs]
+- Campos:
+  - private readonly IResidentRepository _repo
+- Métodos (con validaciones y try/catch según últimas versiones):
+  - ListarAsync()
+  - ObtenerPorCedulaAsync(string)
+  - BuscarPorApellidoAsync(string)
+  - CrearAsync(RegistroResidente)
+  - ActualizarAsync(RegistroResidente)
+  - EliminarAsync(string)
+  - (helper) ValidarCamposObligatorios(RegistroResidente) [si aplica]
+- ENLACES:
+  - Se usará desde ViewModels del módulo de Residentes (Día 2)
+
+========================================================
+INFRASTRUCTURE
+========================================================
+
+[Infrastructure/Data/AppDbContext.cs]
+- Clase: AppDbContext : DbContext
+- DbSets:
+  - DbSet<RegistroResidente> RegistroResidentes
+  - DbSet<ControlUsuario>   ControlUsuarios
+- OnConfiguring:
+  - Lee ConnectionString desde DatabaseConfig.json (rutas robustas o archivo copiado al output)
+- OnModelCreating:
+  - ToTable("RegistroResidentes"), ToTable("ControlUsuarios")
+  - Índices:
+    - ControlUsuario.usr_NombreCuenta → UNIQUE (IX_ControlUsuarios_NombreCuenta)
+    - ControlUsuario.usr_Rol → (IX_ControlUsuarios_Rol)
+    - RegistroResidente.res_Apellido → (IX_RegistroResidentes_Apellido)
+
+[Infrastructure/Data/AppDbContextFactory.cs]
+- Clase: AppDbContextFactory : IDesignTimeDbContextFactory<AppDbContext>
+- Métodos:
+  - AppDbContext CreateDbContext(string[] args)
+    - Usa FindConfigFile()
+    - Crea DbContextOptions con UseSqlServer
+  - private static string FindConfigFile()
+    - 1) Busca DatabaseConfig.json en directorio de salida
+    - 2) Recorre hacia arriba buscando Infrastructure/Config/DatabaseConfig.json
+- ENLACES:
+  - Usado por EF (migraciones) y por Presentation en runtime
+
+[Infrastructure/Config/DatabaseConfig.json]
+- Claves:
+  - DatabaseSettings.ConnectionString="Server=localhost\\SQLEXPRESS;Database=ResidentesTabogaDB;Trusted_Connection=True;TrustServerCertificate=True;"
+
+[Infrastructure/Migrations/*]
+- 2025xxxxxx_InitialCreate.cs → crea tablas
+- 2025xxxxxx_Seed_DefaultUsers.cs → inserción condicional (IF NOT EXISTS) [siembra efectiva se hizo por código]
+- 2025xxxxxx_Add_AuthAndResident_Indexes.cs → índices
+- __EFMigrationsHistory (tabla en BD) registra estas migraciones aplicadas
+
+[Infrastructure/Repositories/GenericRepository.cs] (si aplica)
+- AddAsync, Update, Delete, SaveChangesAsync
+
+[Infrastructure/Repositories/UserRepository.cs]
+- Implementa IUserRepository:
+  - GetByIdIntAsync(int)
+  - GetByNombreCuentaAsync(string)
+  - ExistsNombreCuentaAsync(string)
+  - AddAsync(ControlUsuario)
+  - Update(ControlUsuario)
+  - SaveChangesAsync()
+
+[Infrastructure/Repositories/ResidentRepository.cs]
+- Implementa IResidentRepository:
+  - GetByCedulaAsync(string)
+  - ExistsCedulaAsync(string)
+  - SearchByApellidoAsync(string)
+  - AddAsync(RegistroResidente)
+  - Update(RegistroResidente)
+  - Delete(RegistroResidente)
+  - SaveChangesAsync()
+
+========================================================
+PRESENTATION
+========================================================
+
+[Presentation/App.xaml]
+- StartupUri="MainWindow.xaml"
+
+[Presentation/App.xaml.cs]
+- OnStartup(...) — bloque de siembra temporal (crear Admin/Guardia) → COMENTADO/ELIMINADO tras crear usuarios
+- ENLACE: siembra usó AppDbContextFactory + UserRepository + AuthService
+
+[Presentation/Commands/RelayCommand.cs]
+- Campos: Action<object?> _execute, Func<object?, bool>? _canExecute
+- Métodos: CanExecute, Execute, RaiseCanExecuteChanged, evento CanExecuteChanged
+
+[Presentation/ViewModels/LoginViewModel.cs]
+- Campos/Props:
+  - IAuthService _auth
+  - string Usuario, Password, Mensaje
+  - bool IsBusy
+  - ICommand IniciarSesionCommand
+  - event LoginExitoso(usuario, rol)
+- Métodos:
+  - constructor(IAuthService)
+  - PuedeIniciar()
+  - IniciarSesionAsync() → _auth.LoginAsync
+  - OnPropertyChanged(...)
+
+[Presentation/MainWindow.xaml]
+- Controles (login mínimo):
+  - TextBox (Usuario) → Binding: Usuario
+  - TextBox (Password temporal) → Binding: Password
+  - TextBlock (Mensaje) → Binding: Mensaje
+  - Button “Entrar” → Command: IniciarSesionCommand
+
+[Presentation/MainWindow.xaml.cs]
+- Wiring mínimo (sin DI):
+  - AppDbContextFactory → AppDbContext
+  - UserRepository
+  - AuthService
+  - LoginViewModel (DataContext)
+  - vm.LoginExitoso += mostrar mensaje / navegar
+
+========================================================
+COMANDOS EF / BUILD (usados)
+========================================================
+- dotnet build
+- dotnet ef migrations add InitialCreate --project Infrastructure --startup-project Presentation
+- dotnet ef database update --project Infrastructure --startup-project Presentation
+- dotnet ef migrations add Add_AuthAndResident_Indexes --project Infrastructure --startup-project Presentation
+
+========================================================
+DETALLES/NOTAS
+========================================================
+- Índices:
+  - UNIQUE: ControlUsuarios.usr_NombreCuenta
+  - NoClustered: ControlUsuarios.usr_Rol
+  - NoClustered: RegistroResidentes.res_Apellido
+- Configuración:
+  - DatabaseConfig.json → Copy if newer o buscador ascendente en Factory
+- Seed final:
+  - Usuarios creados por código (Admin/admin123 – ADMIN; Guardia/guard123 – GUARDIA), luego comentado
+- Errores manejados con try/catch en AuthService y siembra
+- UI: Login mínima funcional; PasswordBox seguro pendiente (opcional)
+
+========================================================
+PUNTOS DE ENLACE (QUÉ LLAMA A QUÉ)
+========================================================
+- MainWindow.xaml.cs → AppDbContextFactory → AppDbContext → UserRepository → AuthService → LoginViewModel
+- LoginViewModel.IniciarSesionCommand → IniciarSesionAsync() → AuthService.LoginAsync()
+- (Día 2) ResidentsViewModel → ResidentService → ResidentRepository

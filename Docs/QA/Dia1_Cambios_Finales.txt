@@ -1,0 +1,263 @@
+SISTEMA_REGISTRO_RESIDENTES_LITE — FICHA TÉCNICA (DÍA 1) — CAMBIOS FINALES
+-------------------------------------------------------------------------------
+Ámbito: SOLO Módulo 1 (Auth + Login). EXCLUYE cualquier contenido del Módulo 2.
+
+RESUMEN
+- Se volvió a la versión estable del login (VM con string Password).
+- Password oculto visualmente con PasswordBox + handler en code-behind.
+- Se limpió App.xaml.cs (sin siembra ni async innecesario).
+- Se confirmó AppDbContextFactory robusto para DatabaseConfig.json.
+- Se remove PasswordBoxBinding (SecureString) y cualquier rastro de RowSpacing (WinUI).
+- Build limpia y pruebas de login OK (Admin/admin123, Guardia/guard123).
+
+-------------------------------------------------------------------------------
+ARCHIVOS Y CONTENIDO (FINAL DÍA 1)
+-------------------------------------------------------------------------------
+
+[Presentation/MainWindow.xaml]  (UI de Login, con PasswordBox y handler)
+- Reemplazado por la versión estable con PasswordBox y botón “Entrar”.
+- XAML completo:
+-----------------------------------------------------------------------
+<Window x:Class="Presentation.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ingreso" Height="280" Width="380"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Usuario -->
+        <TextBlock Grid.Row="0" Text="Usuario" />
+        <TextBox Grid.Row="1"
+                 Margin="0,4,0,10"
+                 Text="{Binding Usuario, UpdateSourceTrigger=PropertyChanged}" />
+
+        <!-- Contraseña (puntos) -->
+        <TextBlock Grid.Row="2" Text="Contraseña" />
+        <PasswordBox Grid.Row="3"
+                     Margin="0,4,0,10"
+                     x:Name="Pwd"
+                     PasswordChanged="Pwd_PasswordChanged" />
+
+        <!-- Mensaje + Botón -->
+        <StackPanel Grid.Row="4"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right">
+            <TextBlock Text="{Binding Mensaje}"
+                       Foreground="Tomato"
+                       VerticalAlignment="Center"
+                       Margin="0,0,12,0"/>
+            <Button Content="Entrar"
+                    Padding="12,6"
+                    Command="{Binding IniciarSesionCommand}"/>
+        </StackPanel>
+    </Grid>
+</Window>
+-----------------------------------------------------------------------
+
+[Presentation/MainWindow.xaml.cs]  (wiring + handler PasswordBox)
+-----------------------------------------------------------------------
+using System;
+using System.Windows;
+using System.Windows.Controls; // PasswordBox
+using Core.Services;
+using Infrastructure.Data;
+using Infrastructure.Repositories;
+using Presentation.ViewModels;
+
+namespace Presentation
+{
+    public partial class MainWindow : Window
+    {
+        public MainWindow()
+        {
+            InitializeComponent();
+
+            // Wiring mínimo
+            var factory = new AppDbContextFactory();
+            var ctx = factory.CreateDbContext(Array.Empty<string>());
+            var userRepo = new UserRepository(ctx);
+            var auth = new AuthService(userRepo);
+
+            var vm = new LoginViewModel(auth);
+            vm.LoginExitoso += (_, info) =>
+            {
+                MessageBox.Show($"Login OK: {info.usuario} ({info.rol})");
+                // TODO: navegar a ventana principal
+            };
+
+            DataContext = vm;
+        }
+
+        // Handler para sincronizar PasswordBox -> VM.Password (puntos en UI)
+        private void Pwd_PasswordChanged(object sender, RoutedEventArgs e)
+        {
+            if (DataContext is LoginViewModel vm && sender is PasswordBox pb)
+            {
+                vm.Password = pb.Password;
+            }
+        }
+    }
+}
+-----------------------------------------------------------------------
+
+[Presentation/ViewModels/LoginViewModel.cs]  (VM simple con string Password)
+-----------------------------------------------------------------------
+using System;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
+using Core.Interfaces;
+using Presentation.Commands;
+
+namespace Presentation.ViewModels
+{
+    public class LoginViewModel : INotifyPropertyChanged
+    {
+        private readonly IAuthService _auth;
+
+        private string _usuario = string.Empty;
+        private string _password = string.Empty;
+        private string _mensaje = string.Empty;
+        private bool _isBusy;
+
+        public string Usuario
+        {
+            get => _usuario;
+            set { _usuario = value; OnPropertyChanged(); ((RelayCommand)IniciarSesionCommand).RaiseCanExecuteChanged(); }
+        }
+
+        public string Password
+        {
+            get => _password;
+            set { _password = value; OnPropertyChanged(); ((RelayCommand)IniciarSesionCommand).RaiseCanExecuteChanged(); }
+        }
+
+        public string Mensaje
+        {
+            get => _mensaje;
+            set { _mensaje = value; OnPropertyChanged(); }
+        }
+
+        public bool IsBusy
+        {
+            get => _isBusy;
+            set { _isBusy = value; OnPropertyChanged(); ((RelayCommand)IniciarSesionCommand).RaiseCanExecuteChanged(); }
+        }
+
+        public ICommand IniciarSesionCommand { get; }
+
+        public event EventHandler<(string usuario, string rol)>? LoginExitoso;
+        public event PropertyChangedEventHandler? PropertyChanged;
+
+        public LoginViewModel(IAuthService auth)
+        {
+            _auth = auth ?? throw new ArgumentNullException(nameof(auth));
+            IniciarSesionCommand = new RelayCommand(async _ => await IniciarSesionAsync(), _ => PuedeIniciar());
+        }
+
+        private bool PuedeIniciar()
+            => !IsBusy && !string.IsNullOrWhiteSpace(Usuario) && !string.IsNullOrWhiteSpace(Password);
+
+        private async Task IniciarSesionAsync()
+        {
+            IsBusy = true;
+            Mensaje = string.Empty;
+
+            try
+            {
+                var (ok, user, err) = await _auth.LoginAsync(Usuario, Password);
+                if (!ok || user is null)
+                {
+                    Mensaje = err ?? "Credenciales inválidas.";
+                    return;
+                }
+
+                Mensaje = $"Bienvenido {user.usr_NombreCuenta}";
+                LoginExitoso?.Invoke(this, (user.usr_NombreCuenta, user.usr_Rol));
+            }
+            catch (Exception ex)
+            {
+                Mensaje = $"Error de login: {ex.Message}";
+#if DEBUG
+                MessageBox.Show(Mensaje, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+#endif
+            }
+            finally
+            {
+                IsBusy = false;
+            }
+        }
+
+        private void OnPropertyChanged([CallerMemberName] string? name = null)
+            => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+    }
+}
+-----------------------------------------------------------------------
+
+[Presentation/Commands/RelayCommand.cs]  (versión simple)
+-----------------------------------------------------------------------
+using System;
+using System.Windows.Input;
+
+namespace Presentation.Commands
+{
+    public class RelayCommand : ICommand
+    {
+        private readonly Action<object?> _execute;
+        private readonly Func<object?, bool>? _canExecute;
+
+        public RelayCommand(Action<object?> execute, Func<object?, bool>? canExecute = null)
+        {
+            _execute = execute ?? throw new ArgumentNullException(nameof(execute));
+            _canExecute = canExecute;
+        }
+
+        public bool CanExecute(object? parameter) => _canExecute?.Invoke(parameter) ?? true;
+        public void Execute(object? parameter)    => _execute(parameter);
+
+        public event EventHandler? CanExecuteChanged;
+        public void RaiseCanExecuteChanged() => CanExecuteChanged?.Invoke(this, EventArgs.Empty);
+    }
+}
+-----------------------------------------------------------------------
+
+[Presentation/App.xaml.cs]  (limpio, sin siembra ni async)
+-----------------------------------------------------------------------
+using System.Windows;
+
+namespace Presentation
+{
+    public partial class App : Application
+    {
+        protected override void OnStartup(StartupEventArgs e)
+        {
+            base.OnStartup(e);
+            // Siembra de usuarios: eliminada/comentada (ya se ejecutó en su momento).
+        }
+    }
+}
+-----------------------------------------------------------------------
+
+[Infrastructure/Data/AppDbContextFactory.cs]
+- Versión robusta que busca DatabaseConfig.json en output y ascendiendo a Infrastructure/Config/DatabaseConfig.json.
+- UseSqlServer(connectionString).
+
+[Infrastructure/Config/DatabaseConfig.json]
+- DatabaseSettings.ConnectionString="Server=localhost\\SQLEXPRESS;Database=ResidentesTabogaDB;Trusted_Connection=True;TrustServerCertificate=True;"
+
+-------------------------------------------------------------------------------
+NOTAS
+-------------------------------------------------------------------------------
+- Se eliminó PasswordBoxBinding.cs (SecureString) y cualquier referencia en XAML.
+- Se eliminó RowSpacing (no existe en WPF).
+- Login probando correctamente: Admin/admin123 y Guardia/guard123.
+- Build limpia, EF OK. Este es el estado base para arrancar el Módulo 2.
