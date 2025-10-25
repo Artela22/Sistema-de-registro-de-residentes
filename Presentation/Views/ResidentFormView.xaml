@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="Presentation.Views.ResidentFormView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignHeight="640" d:DesignWidth="560">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="16">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Titulo -->
+            <TextBlock Text="{Binding Titulo}" FontSize="18" FontWeight="Bold" Margin="0,0,0,12"/>
+
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Campos -->
+                <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                    <TextBlock Text="Cedula"/>
+                    <TextBox Text="{Binding Item.Cedula, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8"/>
+
+                    <TextBlock Text="Nombre"/>
+                    <TextBox Text="{Binding Item.Nombre, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8"/>
+
+                    <TextBlock Text="Apellido"/>
+                    <TextBox Text="{Binding Item.Apellido, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8"/>
+
+                    <TextBlock Text="Direccion"/>
+                    <TextBox Text="{Binding Item.Direccion, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8"/>
+
+                    <TextBlock Text="Telefono"/>
+                    <TextBox Text="{Binding Item.Telefono, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8"/>
+
+                    <TextBlock Text="Correo"/>
+                    <TextBox Text="{Binding Item.Correo, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8"/>
+
+                    <TextBlock Text="Observaciones"/>
+                    <TextBox Text="{Binding Item.Observaciones, UpdateSourceTrigger=PropertyChanged}"
+                             Margin="0,0,0,8" AcceptsReturn="True" TextWrapping="Wrap" Height="80"/>
+                </StackPanel>
+
+                <!-- Lateral: Foto + QR -->
+                <StackPanel Grid.Column="1" Orientation="Vertical">
+                    <!-- Foto -->
+                    <TextBlock Text="Foto" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <Border BorderBrush="#EEEEEE" BorderThickness="1" CornerRadius="6" Padding="8" Height="220">
+                        <!-- Usamos el preview para no bloquear el archivo -->
+                        <Image Source="{Binding FotoPreview}" Stretch="Uniform"/>
+                    </Border>
+                    <Button Content="Subir foto..." Margin="0,8,0,12" Padding="10,6"
+                            Command="{Binding UploadPhotoCommand}"/>
+
+                    <!-- QR -->
+                    <TextBlock Text="QR" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <Border BorderBrush="#EEEEEE" BorderThickness="1" CornerRadius="6" Padding="8" Height="160">
+                        <!-- Para QR basta bindear a la ruta (no cambia tan seguido) -->
+                        <Image Source="{Binding Item.QrCodePath}" Stretch="Uniform"/>
+                    </Border>
+
+                    <!-- Control para regenerar QR al guardar -->
+                    <CheckBox Content="Regenerar QR al guardar"
+                              Margin="0,8,0,0"
+                              IsChecked="{Binding RegenerarQr}"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Botones pie -->
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                <TextBlock Text="{Binding Mensaje}" VerticalAlignment="Center" Margin="0,0,12,0" Foreground="Tomato"/>
+                <Button Content="Guardar" Padding="12,6" Margin="0,0,8,0" Command="{Binding SaveCommand}"/>
+                <Button Content="Cancelar" Padding="12,6" Command="{Binding CancelCommand}"/>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

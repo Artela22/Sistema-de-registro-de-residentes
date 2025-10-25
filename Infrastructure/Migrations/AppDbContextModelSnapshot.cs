@@ -83,6 +83,13 @@ namespace Infrastructure.Migrations
                     b.Property<DateTime>("res_FechaRegistro")
                         .HasColumnType("datetime2");
 
+                    b.Property<DateTime>("res_FechaUltimaEdicion")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("res_FotoPath")
+                        .HasMaxLength(260)
+                        .HasColumnType("nvarchar(260)");
+
                     b.Property<string>("res_Nombre")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -90,8 +97,12 @@ namespace Infrastructure.Migrations
 
                     b.Property<string>("res_Observaciones")
                         .IsRequired()
-                        .HasMaxLength(200)
-                        .HasColumnType("nvarchar(200)");
+                        .HasMaxLength(600)
+                        .HasColumnType("nvarchar(600)");
+
+                    b.Property<string>("res_QrPath")
+                        .HasMaxLength(260)
+                        .HasColumnType("nvarchar(260)");
 
                     b.Property<string>("res_Telefono")
                         .IsRequired()

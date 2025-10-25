@@ -1,0 +1,145 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="Presentation.Views.ResidentListView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignHeight="600" d:DesignWidth="900">
+    <Grid Margin="12">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Panel izquierdo -->
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Buscador -->
+            <DockPanel Grid.Row="0" Margin="0,0,0,10">
+                <TextBox Width="240"
+                         Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                         ToolTip="Buscar por apellido (prefijo)"/>
+            </DockPanel>
+
+            <!-- Botones verticales -->
+            <StackPanel Grid.Row="1" Orientation="Vertical" Margin="0,0,0,10">
+                <Button Content="Agregar"  Margin="0,0,0,6" Padding="10,6" Command="{Binding AddCommand}"/>
+                <Button Content="Editar"   Margin="0,0,0,6" Padding="10,6" Command="{Binding EditCommand}"
+                        IsEnabled="{Binding SelectedItem, Converter={StaticResource NullToBoolConverter}}"/>
+                <Button Content="Eliminar" Margin="0,0,0,6" Padding="10,6" Command="{Binding DeleteCommand}"
+                        IsEnabled="{Binding SelectedItem, Converter={StaticResource NullToBoolConverter}}"/>
+                <Button Content="Backup"   Margin="0,0,0,6" Padding="10,6" Command="{Binding BackupCommand}"/>
+                <Separator Margin="0,8,0,8"/>
+                <Button Content="Refrescar" Padding="10,6" Command="{Binding RefreshCommand}"/>
+            </StackPanel>
+
+            <!-- Lista -->
+            <ListView Grid.Row="2"
+                      ItemsSource="{Binding Items}"
+                      SelectedItem="{Binding SelectedItem, Mode=TwoWay}" Margin="0,60,-3,-1" RenderTransformOrigin="0.5,0.5">
+                <ListView.RenderTransform>
+                    <TransformGroup>
+                        <ScaleTransform/>
+                        <SkewTransform AngleY="-0.287"/>
+                        <RotateTransform/>
+                        <TranslateTransform Y="-1.495"/>
+                    </TransformGroup>
+                </ListView.RenderTransform>
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Cedula"   Width="90"  DisplayMemberBinding="{Binding Cedula}"/>
+                        <GridViewColumn Header="Nombre"   Width="120" DisplayMemberBinding="{Binding Nombre}"/>
+                        <GridViewColumn Header="Apellido" Width="120" DisplayMemberBinding="{Binding Apellido}"/>
+                        <GridViewColumn Header="Telefono" Width="100" DisplayMemberBinding="{Binding Telefono}"/>
+                        <GridViewColumn Header="Correo"   Width="180" DisplayMemberBinding="{Binding Correo}"/>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </Grid>
+
+        <!-- Panel derecho (preview) -->
+        <Border Grid.Column="1" Padding="16" BorderBrush="#DDDDDD" BorderThickness="1" CornerRadius="6">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Vista previa del residente seleccionado"
+                           FontWeight="Bold" FontSize="16" Margin="151,2,102,10"/>
+
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Datos -->
+                    <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                        <TextBlock Text="{Binding SelectedItem.Cedula}"   FontSize="14"/>
+                        <TextBlock Text="{Binding SelectedItem.Nombre}"   FontSize="14"/>
+                        <TextBlock Text="{Binding SelectedItem.Apellido}" FontSize="14"/>
+                        <TextBlock Text="{Binding SelectedItem.Direccion}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                        <TextBlock Text="{Binding SelectedItem.Telefono}" />
+                        <TextBlock Text="{Binding SelectedItem.Correo}"   />
+                        <TextBlock Text="Observaciones:" FontWeight="Bold" Margin="0,8,0,0"/>
+                        <TextBlock Text="{Binding SelectedItem.Observaciones}" TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <!-- Preview de Foto + QR -->
+                    <StackPanel Grid.Column="1" Margin="0,0,0,0">
+                        <!-- Foto -->
+                        <TextBlock Text="Foto" FontWeight="Bold" Margin="0,0,0,6"/>
+                        <Border BorderBrush="#EEEEEE" BorderThickness="1" Padding="6" CornerRadius="6" Background="#FAFAFA" Height="220">
+                            <Grid>
+                                <Image Source="{Binding PreviewFoto}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <TextBlock Text="Foto no disponible"
+										   HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#999999">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding PreviewFoto}" Value="{x:Null}">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Grid>
+                        </Border>
+
+                        <Separator Margin="0,12,0,12"/>
+
+                        <!-- QR -->
+                        <TextBlock Text="Código QR" FontWeight="Bold" Margin="0,0,0,6"/>
+                        <Border BorderBrush="#EEEEEE" BorderThickness="1" Padding="6" CornerRadius="6" Background="#FAFAFA" Height="220">
+                            <Grid>
+                                <Image Source="{Binding PreviewQr}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <TextBlock Text="QR no disponible"
+										   HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#999999">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding PreviewQr}" Value="{x:Null}">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

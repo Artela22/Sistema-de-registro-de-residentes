@@ -9,105 +9,163 @@ using Infrastructure.Data;
 
 namespace Infrastructure.Repositories
 {
-    /// <summary>
-    /// Repositorio específico para RegistroResidente con consultas personalizadas,
-    /// manejo de errores y optimización de rendimiento.
-    /// </summary>
+    // Repositorio especifico para RegistroResidente con consultas personalizadas,
+    // manejo de errores y optimizacion de rendimiento.
     public class ResidentRepository : GenericRepository<RegistroResidente>, IResidentRepository
     {
         public ResidentRepository(AppDbContext context) : base(context) { }
 
-        /// <summary>
-        /// Obtiene un residente por su cédula.
-        /// </summary>
-        public async Task<RegistroResidente> GetByCedulaAsync(string cedula)
+        // Obtiene un residente por su cedula (o null si no existe).
+        public async Task<RegistroResidente?> GetByCedulaAsync(string cedula)
         {
             try
             {
+                var c = cedula?.Trim();
+                if (string.IsNullOrWhiteSpace(c)) return null;
+
                 return await _dbSet.AsNoTracking()
-                                   .FirstOrDefaultAsync(r => r.res_Cedula == cedula);
+                                   .FirstOrDefaultAsync(r => r.res_Cedula == c);
             }
             catch (Exception ex)
             {
-                throw new InvalidOperationException($"Error al obtener residente por cédula: {ex.Message}", ex);
+                throw new InvalidOperationException($"Error al obtener por cedula: {ex.Message}", ex);
             }
         }
 
-        /// <summary>
-        /// Verifica si existe una cédula registrada.
-        /// </summary>
+        // Verifica si existe un residente con la cedula indicada.
         public async Task<bool> ExistsCedulaAsync(string cedula)
         {
             try
             {
+                var c = cedula?.Trim();
+                if (string.IsNullOrWhiteSpace(c)) return false;
+
                 return await _dbSet.AsNoTracking()
-                                   .AnyAsync(r => r.res_Cedula == cedula);
+                                   .AnyAsync(r => r.res_Cedula == c);
             }
             catch (Exception ex)
             {
-                throw new InvalidOperationException($"Error al verificar existencia de cédula: {ex.Message}", ex);
+                throw new InvalidOperationException($"Error al verificar cedula: {ex.Message}", ex);
             }
         }
 
-        /// <summary>
-        /// Busca residentes por apellido (prefijo).
-        /// Cumple con la interfaz IResidentRepository.
-        /// </summary>
-        public async Task<IEnumerable<RegistroResidente>> SearchByApellidoAsync(string apellidoStartsWith)
-        {
-            return await SearchByApellidoInternalAsync(apellidoStartsWith, false);
-        }
-
-        /// <summary>
-        /// Método extendido interno que permite buscar por coincidencia parcial o prefijo.
-        /// </summary>
-        private async Task<IEnumerable<RegistroResidente>> SearchByApellidoInternalAsync(string apellido, bool contiene)
+        // Busqueda multicampo:
+        // - Si solo tiene digitos/guiones: cedula exacta o prefijo.
+        // - Si parece telefono (solo digitos, largo >= 7): prefijo por telefono.
+        // - Caso general: prefijo por nombre/apellido, correo por contiene.
+        public async Task<IEnumerable<RegistroResidente>> SearchAsync(string query)
         {
             try
             {
-                if (string.IsNullOrWhiteSpace(apellido))
+                if (string.IsNullOrWhiteSpace(query))
                     return new List<RegistroResidente>();
 
-                var filtro = apellido.Trim();
-                IQueryable<RegistroResidente> query = _dbSet.AsNoTracking();
+                var q = query.Trim();
+                var asNoTracking = _dbSet.AsNoTracking();
 
-                query = contiene
-                    ? query.Where(r => EF.Functions.Like(r.res_Apellido, $"%{filtro}%"))
-                    : query.Where(r => r.res_Apellido.StartsWith(filtro));
+                bool looksCedula = q.All(ch => char.IsDigit(ch) || ch == '-');
+                bool looksPhone = q.All(char.IsDigit) && q.Length >= 7;
 
-                return await query.OrderBy(r => r.res_Apellido)
-                                  .ThenBy(r => r.res_Nombre)
-                                  .ToListAsync();
+                IQueryable<RegistroResidente> sql;
+
+                if (looksCedula)
+                {
+                    sql = asNoTracking.Where(r =>
+                        r.res_Cedula == q ||
+                        r.res_Cedula.StartsWith(q));
+                }
+                else if (looksPhone)
+                {
+                    sql = asNoTracking.Where(r => r.res_Telefono.StartsWith(q));
+                }
+                else
+                {
+                    sql = asNoTracking.Where(r =>
+                        r.res_Nombre.StartsWith(q) ||
+                        r.res_Apellido.StartsWith(q) ||
+                        EF.Functions.Like(r.res_Correo, $"%{q}%"));
+                }
+
+                return await sql
+                    .OrderBy(r => r.res_Apellido)
+                    .ThenBy(r => r.res_Nombre)
+                    .ToListAsync();
             }
             catch (Exception ex)
             {
-                throw new InvalidOperationException($"Error al buscar residentes: {ex.Message}", ex);
+                throw new InvalidOperationException($"Error en SearchAsync: {ex.Message}", ex);
             }
         }
 
-
-        /// <summary>
-        /// Devuelve una lista paginada de residentes, ideal para interfaces con gran cantidad de datos.
-        /// </summary>
         public async Task<IEnumerable<RegistroResidente>> ListPagedAsync(int pageNumber, int pageSize)
         {
             try
             {
                 if (pageNumber < 1 || pageSize < 1)
-                    throw new ArgumentException("Los parámetros de paginación deben ser mayores que cero.");
+                    throw new ArgumentException("Los parametros de paginacion deben ser mayores que cero.");
 
                 return await _dbSet.AsNoTracking()
                                    .OrderBy(r => r.res_Apellido)
                                    .ThenBy(r => r.res_Nombre)
+                                   .ThenBy(r => r.res_Cedula) // <- asegura orden estable
                                    .Skip((pageNumber - 1) * pageSize)
                                    .Take(pageSize)
                                    .ToListAsync();
             }
             catch (Exception ex)
             {
-                throw new InvalidOperationException($"Error al obtener la lista paginada: {ex.Message}", ex);
+                throw new InvalidOperationException($"Error al obtener pagina: {ex.Message}", ex);
             }
         }
+
+
+        // Conteo total de residentes (para paginacion con total real).
+        public async Task<int> CountAsync()
+        {
+            try
+            {
+                return await _dbSet.AsNoTracking().CountAsync();
+            }
+            catch (Exception ex)
+            {
+                throw new InvalidOperationException($"Error al contar residentes: {ex.Message}", ex);
+            }
+        }
+
+        public async Task<bool> DeleteByCedulaAsync(string cedula)
+        {
+            try
+            {
+                var c = cedula?.Trim();
+                if (string.IsNullOrWhiteSpace(c))
+                    return false;
+
+                // Si ya hay una instancia con la misma PK en el ChangeTracker, DETACH primero
+                var local = _context.Set<RegistroResidente>()
+                                    .Local
+                                    .FirstOrDefault(e => e.res_Cedula == c);
+                if (local != null)
+                    _context.Entry(local).State = EntityState.Detached;
+
+                // Borrado robusto por STUB (sin volver a cargar desde la BD)
+                var stub = new RegistroResidente { res_Cedula = c };
+                _context.Entry(stub).State = EntityState.Deleted;
+
+                var rows = await _context.SaveChangesAsync();
+                return rows > 0;
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                // No existía el registro (0 filas afectadas)
+                return false;
+            }
+            catch (Exception ex)
+            {
+                throw new InvalidOperationException($"Error al eliminar por cedula: {ex.Message}", ex);
+            }
+        }
+
     }
 }
+
 

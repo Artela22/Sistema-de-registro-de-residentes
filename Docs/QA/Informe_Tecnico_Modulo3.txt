@@ -1,0 +1,187 @@
+INFORME TECNICO — MODULO 3 (Sistema de Residentes Lite)
+Fecha: 2025-10-17 02:15
+
+=====================================
+1) RESUMEN EJECUTIVO
+=====================================
+Se completaron y estabilizaron las funcionalidades clave del Modulo 3 (CORE Residentes + Presentation WPF),
+con foco en: (a) correccion robusta de eliminacion, (b) busqueda unificada por multiples campos,
+(c) soporte de fotos y QR con persistencia por ruta, (d) refactors de infraestructura para evitar
+conflictos de tracking en EF Core, (e) saneamiento de warnings (PBKDF2 moderno y nullability),
+(f) mejoras de UX en WPF (preview de imagen/QR y formulario de edicion), y (g) paginacion estable.
+El modulo queda listo para integrarse con EXPORTS/Backup y futuros reportes PDF.
+
+=====================================
+2) ALCANCE Y OBJETIVOS DEL MODULO 3
+=====================================
+- Extender sobre la base existente, sin romper contratos legacy.
+- Basarse en utilidades y clases reutilizables.
+- Resolver incidencias: busqueda limitada a apellido, eliminacion que no afectaba filas,
+  y fotos que no se mostraban ni persistian de manera consistente.
+- Introducir QR unico por registro (cedula PK) y rutas de foto/QR en BD.
+- Mantener el codigo limpio, optimizado y estable, con paginacion y busquedas eficientes.
+
+=====================================
+3) CAMBIOS POR CAPA Y ARCHIVOS (RUTAS)
+=====================================
+A) CORE (Entidades, DTOs, Servicios)
+------------------------------------
+- /Core/Entities/RegistroResidente.cs
+  + Nuevos campos: res_FotoPath (string?; [MaxLength(260)]), res_QrPath (string?; [MaxLength(260)])
+  + Clave primaria: res_Cedula (sin cambios)
+- /Core/DTOs/ResidenteDTO.cs
+  + Nuevos campos: FotoPath (string?), QrCodePath (string?)
+  + Se mantiene FechaRegistro y payload Foto (byte[]?) solo UI
+- /Core/Services/ResidentService.cs
+  + Mapeos DTO <-> Entidad incluyendo FotoPath/QrCodePath
+  + ActualizarAsync: asignacion condicional de rutas (no sobreescribe con vacio)
+  + Implementacion de IResidentServiceDto.BuscarAsync(query) → usa repo.SearchAsync
+  + Compatibilidad legacy: BuscarPorApellidoAsync (si se conserva) redirige a SearchAsync + filtro por apellido
+  + Coalescencia null: CS8601 resuelto usando ?? string.Empty en asignaciones/mapas
+- /Core/Helpers/PasswordHelper.cs
+  + Migracion a Rfc2898DeriveBytes.Pbkdf2 (SYSLIB0060 resuelto)
+  + Generacion de salt con RandomNumberGenerator.GetBytes
+  + Formato hash: iterations.saltBase64.hashBase64
+
+B) INFRASTRUCTURE (Repositorios, EF Core)
+-----------------------------------------
+- /Infrastructure/Repositories/GenericRepository.cs
+  + Metodo Update(T): DETACH de entidad local con misma PK antes de Attach+Modified
+    (previene "conflicting key values" y errores de tracking)
+  + using System.Linq agregado
+- /Core/Interfaces/IResidentRepository.cs
+  + Eliminado SearchByApellidoAsync (opcional); se mantiene SearchAsync(query)
+  + Nuevos/confirmados: DeleteByCedulaAsync, CountAsync, ListPagedAsync
+- /Infrastructure/Repositories/ResidentRepository.cs
+  + GetByCedulaAsync: null si no existe (AsNoTracking)
+  + SearchAsync(query): busqueda multicampo
+      * Cedula: exacta o prefijo (digitos/guiones)
+      * Telefono: prefijo (solo digitos, len>=7)
+      * Nombre/Apellido: prefijo
+      * Correo: contiene (EF.Functions.Like %q%)
+  + DeleteByCedulaAsync: entidad "stub" + SaveChanges; maneja DbUpdateConcurrencyException
+  + ListPagedAsync: orden por Apellido, Nombre y Cedula (orden estable)
+  + CountAsync: conteo total para paginacion
+
+C) PRESENTATION (WPF)
+---------------------
+- /Presentation.Wpf/Services/ImageStorageService.cs  (NUEVO)
+  + Guarda imagenes en %LOCALAPPDATA%\ResidentesLite\Fotos
+  + Deteccion de extension (JPG/PNG/WEBP), escritura atomica (temp + move), LoadBitmapNoLock
+  + DeleteIfExists y TryGetExistingPath
+- /Presentation.Wpf/Services/QrStorageService.cs     (NUEVO)
+  + Genera QR PNG con QRCoder en %LOCALAPPDATA%\ResidentesLite\QRCodes
+  + Payload recomendado: "RES|{cedula}"
+- /Presentation.Wpf/ViewModels/ResidentFormVM.cs
+  + Flujo de Guardar: SavePhoto → set FotoPath; GenerateAndSave QR → set QrCodePath; llamar a Crear/Actualizar
+  + UploadPhotoCommand con preview en memoria (BitmapImage)
+- /Presentation.Wpf/Views/ResidentFormView.xaml
+  + Panel lateral con Foto (preview) + QR, checkbox "Regenerar QR al guardar"
+- /Presentation.Wpf/ViewModels/ResidentListVM.cs
+  + SearchText → BuscarAsync(query) (unificada)
+  + PreviewFoto / PreviewQr (BitmapImage) y LoadPreviewAsync en cambio de SelectedItem
+- /Presentation.Wpf/Views/ResidentListView.xaml
+  + TextBox con tooltip de busqueda unificada
+  + Panel de preview mostrando Foto y QR
+- /Presentation.Wpf/Views/ResidentListView.xaml.cs
+  + Code-behind minimal (InitializeComponent); se removieron handlers redundantes
+
+D) MIGRACIONES (EF Core)
+------------------------
+- Migracion para agregar columnas:
+  dotnet ef migrations add Add_Resident_PhotoAndQrPath --project Infrastructure --startup-project Presentation
+  dotnet ef database update --project Infrastructure --startup-project Presentation
+
+=====================================
+4) ERRORES CORREGIDOS (INCIDENCIAS CLAVE)
+=====================================
+- Eliminacion que no borraba: solucionado con DeleteByCedulaAsync (stub + SaveChanges + manejo concurrencia).
+- Actualizacion que arrojaba excepcion y no persistia cambios (Observaciones, etc.):
+  corregido con Update(T) que DETACH/Attach correctamente y marca Modified.
+- Busqueda restringida a apellido: reemplazada por busqueda unificada SearchAsync(query).
+- Fotos que no se mostraban/guardaban correctamente:
+  ahora se guardan en disco, se persistente ruta en BD y se carga preview sin lock;
+  actualizacion condicional de rutas en servicio.
+- QR: agregado por registro, ruta persistida y renderizado en UI.
+- Warnings:
+  * SYSLIB0060 (Rfc2898DeriveBytes obsoleto) → Pbkdf2 estatico.
+  * CS8601 (nullability) → coalescencia en mapeos/asignaciones.
+- Code-behind corrupto de ResidentListView.xaml.cs → repuesto minimal.
+
+=====================================
+5) DECISIONES ARQUITECTONICAS
+=====================================
+- Persistir *rutas* de archivos (foto/QR) en BD en lugar de blobs → menor tamano de DB,
+  IO predecible, reemplazo atomico, y desacople Core/FS.
+- Repositorio generico Update(T) defensivo contra tracking duplicado.
+- Busqueda unificada en repositorio para simplificar UI y servicios.
+- Servicios de almacenamiento (fotos/QR) ubicados en Presentation para no acoplar Core a librerias de IO/Third-party.
+
+=====================================
+6) RENDIMIENTO Y ESTABILIDAD
+=====================================
+- Lecturas con AsNoTracking por defecto (GetByCedula, Search, ListPaged, Count).
+- Paginacion con Skip/Take y orden estable (Apellido, Nombre, Cedula).
+- Escritura atomica de imagenes (temp + move) evita archivos corruptos.
+- Carga de imagen WPF sin lock (BitmapCacheOption.OnLoad + Freeze).
+
+=====================================
+7) QA FUNCIONAL — CHECKLIST
+=====================================
+- Crear residente con foto y QR → archivos generados y rutas en BD.
+- Editar solo texto (Observaciones) → persiste sin excepciones.
+- Cambiar foto → se actualiza FotoPath; preview muestra nueva imagen.
+- Regenerar QR → se actualiza QrCodePath; preview muestra nuevo QR.
+- Buscar por cedula/nombre/apellido/telefono/correo → resultados correctos.
+- Eliminar residente → fila afectada (true); (opcional) limpieza de archivos desde UI.
+
+=====================================
+8) RIESGOS / PENDIENTES
+=====================================
+- Limpieza de archivos en delete: hoy se sugiere desde UI (no en Core) para no acoplar.
+- Debounce de busqueda en WPF (100–250ms) para evitar rafagas al tipear rapido.
+- Validaciones de archivo de imagen (tamano max., resolucion) — opcional.
+- Unit Tests basicos de servicio y repositorio (feliz/casos borde).
+- EXPORTS/Backup (Excel/PDF) — planificado para modulos siguientes.
+- Seguridad: limitar rutas a baseFolder (ya se sanea filename).
+
+=====================================
+9) RECOMENDACIONES
+=====================================
+- Agregar debounce a SearchText (DispatcherTimer) y cancelar busquedas anteriores.
+- Al eliminar residente desde UI, borrar foto/QR si existen.
+- Centralizar logs (try/catch existentes pueden emitir a un ILogger si se integra).
+- Mantener migraciones versionadas por sprint (nombres coherentes y README de DB).
+
+=====================================
+10) AVANCE GLOBAL (PROYECTO)
+=====================================
+- CORE Residentes: CRUD robusto, busqueda unificada, paginacion, null-safety, hashing moderno.
+- INFRA: repositorios listos para escalar (Update defensivo, Delete por PK, Count/ListPaged).
+- PRESENTATION: formularios de alta/edicion con foto y QR, preview en lista, busqueda en vivo.
+- WARNINGS: mitigados (SYSLIB0060, CS8601, code-behind).
+- Preparado para: modulo EXPORTS (Backup/Excel/PDF), auditoria basica y mejoras de UX.
+
+=====================================
+11) COMANDOS UTILIZADOS
+=====================================
+dotnet tool update --global dotnet-ef
+dotnet ef migrations add Add_Resident_PhotoAndQrPath --project Infrastructure --startup-project Presentation
+dotnet ef database update --project Infrastructure --startup-project Presentation
+
+=====================================
+12) CRONOLOGIA (RESUMEN DE DIAS MODULO 3)
+=====================================
+Dia 1:
+- Revision de base, definicion de contratos DTO y repositorios; primer esqueleto de busquedas y paginacion.
+
+Dia 2:
+- Refactor Infraestructura CRUD, actualizacion de GenericRepository, inicio de Delete robusto;
+  PasswordHelper modernizado (PBKDF2).
+
+Dia 3:
+- Busqueda unificada SearchAsync; DTO/Entidad con FotoPath/QrPath; servicios ImageStorage y QrStorage;
+  integracion WPF (Form + Preview); correcciones de tracking y warnings; migraciones y QA.
+
+=====================================
+FIN DEL INFORME

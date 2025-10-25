@@ -1,8 +1,10 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using Core.Interfaces;
 using Infrastructure.Data;
+using System.Linq;
 
 namespace Infrastructure.Repositories
 {
@@ -26,23 +28,53 @@ namespace Infrastructure.Repositories
 			return await _dbSet.AsNoTracking().ToListAsync();
 		}
 
-		public async Task<T> GetByIdAsync(object id)
-		{
-			// Funciona con cualquier tipo de PK (int, string, Guid)
-			return await _dbSet.FindAsync(id);
-		}
+        public virtual async Task<T> GetByIdAsync(object id)
+        {
+            var e = await _dbSet.FindAsync(id);
+            return e ?? throw new InvalidOperationException(
+                $"No se encontró {typeof(T).Name} con Id '{id}'.");
+        }
 
-		public async Task AddAsync(T entity)
+
+        public async Task AddAsync(T entity)
 		{
 			await _dbSet.AddAsync(entity);
 		}
 
-		public void Update(T entity)
-		{
-			_dbSet.Update(entity);
-		}
+        public void Update(T entity)
+        {
+            // Detach de cualquier instancia local con la misma PK para evitar
+            // "The instance of entity type ... cannot be tracked because another instance with the same key value is already being tracked."
+            var entry = _context.Entry(entity);
+            var key = entry.Metadata.FindPrimaryKey();
 
-		public void Delete(T entity)
+            if (key != null)
+            {
+                var local = _dbSet.Local.FirstOrDefault(e =>
+                {
+                    var localEntry = _context.Entry(e);
+                    foreach (var p in key.Properties)
+                    {
+                        var localVal = localEntry.Property(p.Name).CurrentValue;
+                        var newVal = entry.Property(p.Name).CurrentValue;
+                        if (!Equals(localVal, newVal)) return false;
+                    }
+                    return true;
+                });
+
+                if (local != null)
+                {
+                    _context.Entry(local).State = EntityState.Detached;
+                }
+            }
+
+            // Adjunta la entidad entrante y márcala como modificada
+            _dbSet.Attach(entity);
+            entry.State = EntityState.Modified;
+        }
+
+
+        public void Delete(T entity)
 		{
 			_dbSet.Remove(entity);
 		}

@@ -1,0 +1,105 @@
+────────────────────────────────────────────
+PLAN DE IMPLEMENTACIÓN — DÍA 3
+MÓDULO: CORE_RESIDENTES
+Sistema_Registro_Residentes_Lite
+────────────────────────────────────────────
+
+📅 OBJETIVO GENERAL:
+Implementar la lógica de negocio completa del CRUD de residentes,
+incluyendo validaciones de datos, manejo de excepciones y conexión con la capa de infraestructura.
+
+────────────────────────────────────────────
+📁 RUTAS DE ARCHIVOS
+────────────────────────────────────────────
+/Core/Services/ResidentService.cs
+/Core/Interfaces/IResidentService.cs
+/Core/Helpers/ValidationHelper.cs
+/Core/DTOs/ResidenteDTO.cs
+
+────────────────────────────────────────────
+📘 DESCRIPCIÓN DE CADA ARCHIVO
+────────────────────────────────────────────
+
+1️⃣ ResidentService.cs
+--------------------------------------------
+Rol: Servicio principal de lógica de negocio para residentes.
+Funciones:
+- CrearAsync(ResidenteDTO dto)
+- ActualizarAsync(ResidenteDTO dto)
+- EliminarAsync(string cedula)
+- ObtenerPorCedulaAsync(string cedula)
+- BuscarPorApellidoAsync(string apellido)
+- ListarAsync()
+
+Manejo:
+- Usa IResidentRepository (ya implementado en Infrastructure)
+- Aplica validaciones previas (ValidationHelper)
+- Controla excepciones (try/catch)
+- Devuelve resultados coherentes (bool, mensajes o DTOs)
+
+--------------------------------------------
+2️⃣ IResidentService.cs
+Rol: Define los contratos públicos que el ViewModel usará.
+Métodos esperados:
+- Task<IEnumerable<ResidenteDTO>> ListarAsync()
+- Task<ResidenteDTO?> ObtenerPorCedulaAsync(string cedula)
+- Task<IEnumerable<ResidenteDTO>> BuscarPorApellidoAsync(string apellido)
+- Task<(bool ok, string? mensaje)> CrearAsync(ResidenteDTO dto)
+- Task<(bool ok, string? mensaje)> ActualizarAsync(ResidenteDTO dto)
+- Task<(bool ok, string? mensaje)> EliminarAsync(string cedula)
+
+--------------------------------------------
+3️⃣ ValidationHelper.cs
+Rol: Clase auxiliar de validaciones de datos.
+Métodos esperados:
+- bool EsCedulaValida(string cedula)
+- bool EsCorreoValido(string correo)
+- bool EsTelefonoValido(string telefono)
+- bool CamposObligatoriosCompletos(ResidenteDTO dto)
+- string NormalizarTexto(string input)
+
+Reglas:
+- Cédula: Solo números y guiones, 6–12 caracteres.
+- Correo: Formato estándar (Regex).
+- Teléfono: Solo números, mínimo 8 dígitos.
+- Campos obligatorios: nombre, apellido, cédula, dirección.
+
+--------------------------------------------
+4️⃣ ResidenteDTO.cs
+Rol: Objeto de transferencia de datos entre la UI y el servicio.
+Propiedades:
+- string Cedula
+- string Nombre
+- string Apellido
+- string Direccion
+- string Telefono
+- string Correo
+- string Observaciones
+- DateTime FechaRegistro
+- byte[]? Foto (opcional para interfaz)
+- string? QrCodePath (ruta local del código QR generado)
+
+────────────────────────────────────────────
+🔧 FUNCIONALIDAD ESPERADA
+────────────────────────────────────────────
+✔ Validación de todos los campos antes de crear o actualizar.
+✔ Detección de duplicados usando ExistsCedulaAsync().
+✔ CRUD atómico con SaveChangesAsync().
+✔ Retorno de mensajes claros en caso de error o validación fallida.
+✔ Uso de DTOs para desacoplar la UI de las entidades EF.
+
+────────────────────────────────────────────
+🧩 FLUJO DE OPERACIONES
+────────────────────────────────────────────
+UI (ViewModel) → ResidentService → IResidentRepository → BD
+↑                                     ↓
+ValidationHelper  ←  ResidenteDTO  ←  ResidentRepository
+
+────────────────────────────────────────────
+📄 ENTREGABLE FINAL (DÍA 3)
+────────────────────────────────────────────
+→ Código fuente funcional en los cuatro archivos mencionados.
+→ Compilación y pruebas unitarias básicas con datos simulados.
+→ Documento “Core_Residentes_Validaciones_y_Servicios.txt” con resultados de QA técnico.
+
+────────────────────────────────────────────

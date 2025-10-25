@@ -13,14 +13,14 @@ namespace Core.Entities
 
         [Required]
         [MaxLength(50)]
-        public string usr_NombreCuenta { get; set; }
+        public string usr_NombreCuenta { get; set; } = string.Empty;
 
         [Required]
-        public string usr_ClaveHash { get; set; }
+        public string usr_ClaveHash { get; set; } = string.Empty;
 
         [Required]
         [MaxLength(20)]
-        public string usr_Rol { get; set; }
+        public string usr_Rol { get; set; } = string.Empty;
 
         public bool usr_Activo { get; set; } = true;
     }

@@ -1,0 +1,88 @@
+────────────────────────────────────────────
+VARIABLES Y FUNCIONES CREADAS O MODIFICADAS
+Módulo: INFRA_RESIDENTES — Día 2
+Sistema_Registro_Residentes_Lite
+────────────────────────────────────────────
+
+📁 ARCHIVO: /Infrastructure/Helpers/ConfigHelper.cs
+--------------------------------------------------
+🔹 NUEVAS VARIABLES:
+- private static IConfigurationRoot? _configuration
+
+🔹 NUEVAS FUNCIONES:
+- GetConnectionString() → Devuelve la cadena de conexión.
+- GetProvider() → Retorna el tipo de proveedor (SQL Server o SQLite).
+- EnsureConfigurationLoaded() → Carga el archivo DatabaseConfig.json
+  desde rutas ascendentes o de salida.
+
+--------------------------------------------------
+📁 ARCHIVO: /Infrastructure/Data/AppDbContext.cs
+--------------------------------------------------
+🔹 VARIABLES NUEVAS:
+- Ninguna (solo confirmación de DbSets existentes).
+
+🔹 FUNCIONES MODIFICADAS:
+- OnConfiguring():
+  - Sustituido bloque manual por uso de ConfigHelper.
+  - Agregado control de errores con try/catch.
+  - Añadido soporte multi-proveedor (SqlServer / Sqlite).
+
+🔹 FUNCIONES EXISTENTES:
+- OnModelCreating():
+  - Sin cambios estructurales, se verificaron índices y DbSets.
+
+--------------------------------------------------
+📁 ARCHIVO: /Infrastructure/Data/AppDbContextFactory.cs
+--------------------------------------------------
+🔹 VARIABLES NUEVAS:
+- Ninguna directa (usa variables locales).
+
+🔹 FUNCIONES NUEVAS/MODIFICADAS:
+- CreateDbContext(string[] args):
+  - Integrado ConfigHelper para lectura de configuración.
+  - Añadido soporte multi-proveedor (SqlServer / Sqlite).
+  - Mensajes en consola cuando está en modo DEBUG.
+- (Eliminado) FindConfigFile(): ya no existe, sustituido por ConfigHelper.
+
+--------------------------------------------------
+📁 ARCHIVO: /Infrastructure/Repositories/ResidentRepository.cs
+--------------------------------------------------
+🔹 VARIABLES NUEVAS:
+- Ninguna directa (usa campos heredados de GenericRepository).
+
+🔹 FUNCIONES NUEVAS O MODIFICADAS:
+- GetByCedulaAsync(string cedula):
+  - Añadido try/catch y mensaje de error detallado.
+
+- ExistsCedulaAsync(string cedula):
+  - Añadido try/catch para robustez.
+
+- SearchByApellidoAsync(string apellidoStartsWith):
+  - Reescrito para delegar en método interno flexible.
+
+- SearchByApellidoInternalAsync(string apellido, bool contiene):
+  - NUEVO MÉTODO interno que permite búsqueda por prefijo o coincidencia parcial (LIKE).
+
+- ListPagedAsync(int pageNumber, int pageSize):
+  - NUEVO MÉTODO que implementa paginación usando Skip/Take.
+
+🔹 FUNCIONES ELIMINADAS:
+- Ninguna.
+
+--------------------------------------------------
+📁 ARCHIVO: /Infrastructure/Config/DatabaseConfig.json
+--------------------------------------------------
+🔹 VARIABLE MODIFICADA:
+- "ConnectionString": ahora incluye “MultipleActiveResultSets=True;”
+  para permitir múltiples operaciones simultáneas en EF Core.
+
+--------------------------------------------------
+📘 RESUMEN GLOBAL
+--------------------------------------------------
+✅ 3 Archivos modificados (AppDbContext, AppDbContextFactory, ResidentRepository)
+✅ 1 Archivo nuevo (ConfigHelper.cs)
+✅ 1 Archivo actualizado (DatabaseConfig.json)
+✅ 5 funciones nuevas, 3 modificadas, 1 eliminada (FindConfigFile)
+✅ Estructura probada y compilada correctamente.
+
+────────────────────────────────────────────
