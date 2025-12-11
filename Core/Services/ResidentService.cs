@@ -247,7 +247,7 @@ namespace Core.Services
 
         // =========================================================
         //  Mapeos privados DTO ↔ ENTIDAD
-        // =========================================================
+        // =============================================    ============
         private static ResidenteDTO MapToDto(RegistroResidente e)
         {
             return new ResidenteDTO

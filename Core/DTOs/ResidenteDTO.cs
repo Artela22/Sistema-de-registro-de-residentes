@@ -1,4 +1,4 @@
-// File: Core/DTOs/ResidenteDTO.cs
+
 using System;
 
 namespace Core.DTOs

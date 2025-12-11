@@ -1,4 +1,4 @@
-// File: Core/Entities/RegistroResidente.cs
+
 using System;
 using System.ComponentModel.DataAnnotations;
 
@@ -34,7 +34,6 @@ namespace Core.Entities
 
         public DateTime res_FechaRegistro { get; set; } = DateTime.Now;
 
-        // Nueva: fecha/hora de última edición (no visible en UI)
         public DateTime res_FechaUltimaEdicion { get; set; } = DateTime.Now;
 
         [MaxLength(260)]

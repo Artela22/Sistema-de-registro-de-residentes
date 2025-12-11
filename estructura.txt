@@ -1,0 +1,1814 @@
+Listado de rutas de carpetas
+El n£mero de serie del volumen es 8AE8-07AA
+C:.
+³   (s
+³   .gitattributes
+³   .gitignore
+³   estructura.txt
+³   README.md
+³   Sistema_Registro_Residentes_Lite.slnx
+³   
+ÃÄÄÄ.github
+³   ÀÄÄÄworkflows
+ÃÄÄÄ.vs
+³   ³   slnx.sqlite
+³   ³   tasks.vs.json
+³   ³   VSWorkspaceState.json
+³   ³   
+³   ÃÄÄÄProjectEvaluation
+³   ³       sistema_registro_residentes_lite.metadata.v10.bin
+³   ³       sistema_registro_residentes_lite.projects.v10.bin
+³   ³       sistema_registro_residentes_lite.strings.v10.bin
+³   ³       
+³   ÃÄÄÄsd
+³   ÃÄÄÄSistema_Registro_Residentes_Lite
+³   ³   ÀÄÄÄCopilotIndices
+³   ³       ÀÄÄÄ18.0.813.4205
+³   ³               CodeChunks.db
+³   ³               SemanticSymbols.db
+³   ³               
+³   ÀÄÄÄSistema_Registro_Residentes_Lite.slnx
+³       ÃÄÄÄconfig
+³       ³       applicationhost.config
+³       ³       
+³       ÃÄÄÄcopilot-chat
+³       ³   ÀÄÄÄ5de96cd5
+³       ³       ÀÄÄÄsessions
+³       ³               8cb4bfeb-a92c-4394-8762-20c7fbf6fb02
+³       ³               
+³       ÃÄÄÄDesignTimeBuild
+³       ³       .dtbcache.v2
+³       ³       
+³       ÃÄÄÄFileContentIndex
+³       ³       1678c89d-4cac-48e2-9a5e-47939a6ae023.vsidx
+³       ³       b061269e-035b-471f-9cd0-fc1b10aeb5be.vsidx
+³       ³       b639ee31-c473-4fdc-9070-24b57907903f.vsidx
+³       ³       c6b30186-3ff6-49a0-be76-a7d4347436c7.vsidx
+³       ³       f441a8ad-1831-4cd3-b493-d3a0a38ce558.vsidx
+³       ³       
+³       ÀÄÄÄv18
+³               .futdcache.v2
+³               DocumentLayout.backup.json
+³               DocumentLayout.json
+³               
+ÃÄÄÄbackups
+ÃÄÄÄCore
+³   ³   Core.csproj
+³   ³   
+³   ÃÄÄÄbin
+³   ³   ÃÄÄÄDebug
+³   ³   ³   ÀÄÄÄnet10.0
+³   ³   ³       ³   Core.deps.json
+³   ³   ³       ³   Core.dll
+³   ³   ³       ³   Core.pdb
+³   ³   ³       ³   Core.runtimeconfig.json
+³   ³   ³       ³   
+³   ³   ³       ÀÄÄÄLatoFont
+³   ³   ³               Lato-Black.ttf
+³   ³   ³               Lato-BlackItalic.ttf
+³   ³   ³               Lato-Bold.ttf
+³   ³   ³               Lato-BoldItalic.ttf
+³   ³   ³               Lato-ExtraBold.ttf
+³   ³   ³               Lato-ExtraBoldItalic.ttf
+³   ³   ³               Lato-ExtraLight.ttf
+³   ³   ³               Lato-ExtraLightItalic.ttf
+³   ³   ³               Lato-Italic.ttf
+³   ³   ³               Lato-Light.ttf
+³   ³   ³               Lato-LightItalic.ttf
+³   ³   ³               Lato-Medium.ttf
+³   ³   ³               Lato-MediumItalic.ttf
+³   ³   ³               Lato-Regular.ttf
+³   ³   ³               Lato-SemiBold.ttf
+³   ³   ³               Lato-SemiBoldItalic.ttf
+³   ³   ³               Lato-Thin.ttf
+³   ³   ³               Lato-ThinItalic.ttf
+³   ³   ³               OFL.txt
+³   ³   ³               
+³   ³   ÀÄÄÄRelease
+³   ³       ÀÄÄÄnet10.0
+³   ³           ³   Core.deps.json
+³   ³           ³   Core.dll
+³   ³           ³   Core.pdb
+³   ³           ³   Core.runtimeconfig.json
+³   ³           ³   
+³   ³           ÀÄÄÄLatoFont
+³   ³                   Lato-Black.ttf
+³   ³                   Lato-BlackItalic.ttf
+³   ³                   Lato-Bold.ttf
+³   ³                   Lato-BoldItalic.ttf
+³   ³                   Lato-ExtraBold.ttf
+³   ³                   Lato-ExtraBoldItalic.ttf
+³   ³                   Lato-ExtraLight.ttf
+³   ³                   Lato-ExtraLightItalic.ttf
+³   ³                   Lato-Italic.ttf
+³   ³                   Lato-Light.ttf
+³   ³                   Lato-LightItalic.ttf
+³   ³                   Lato-Medium.ttf
+³   ³                   Lato-MediumItalic.ttf
+³   ³                   Lato-Regular.ttf
+³   ³                   Lato-SemiBold.ttf
+³   ³                   Lato-SemiBoldItalic.ttf
+³   ³                   Lato-Thin.ttf
+³   ³                   Lato-ThinItalic.ttf
+³   ³                   OFL.txt
+³   ³                   
+³   ÃÄÄÄDTOs
+³   ³       LoginDTO.cs
+³   ³       ResidenteDTO.cs
+³   ³       
+³   ÃÄÄÄEntities
+³   ³       ControlUsuario.cs
+³   ³       RegistroResidente.cs
+³   ³       
+³   ÃÄÄÄEnums
+³   ÃÄÄÄHelpers
+³   ³       PasswordHelper.cs
+³   ³       ValidationHelper.cs
+³   ³       
+³   ÃÄÄÄInterfaces
+³   ³       IAuthService.cs
+³   ³       IRepository.cs
+³   ³       IResidentRepository.cs
+³   ³       IResidentService.cs
+³   ³       IResidentServiceDto.cs
+³   ³       IUserRepository.cs
+³   ³       
+³   ÃÄÄÄobj
+³   ³   ³   Core.csproj.nuget.dgspec.json
+³   ³   ³   Core.csproj.nuget.g.props
+³   ³   ³   Core.csproj.nuget.g.targets
+³   ³   ³   project.assets.json
+³   ³   ³   project.nuget.cache
+³   ³   ³   
+³   ³   ÃÄÄÄDebug
+³   ³   ³   ÀÄÄÄnet10.0
+³   ³   ³       ³   .NETCoreApp,Version=v10.0.AssemblyAttributes.cs
+³   ³   ³       ³   Core.AssemblyInfo.cs
+³   ³   ³       ³   Core.AssemblyInfoInputs.cache
+³   ³   ³       ³   Core.assets.cache
+³   ³   ³       ³   Core.csproj.AssemblyReference.cache
+³   ³   ³       ³   Core.csproj.BuildWithSkipAnalyzers
+³   ³   ³       ³   Core.csproj.CoreCompileInputs.cache
+³   ³   ³       ³   Core.csproj.FileListAbsolute.txt
+³   ³   ³       ³   Core.dll
+³   ³   ³       ³   Core.GeneratedMSBuildEditorConfig.editorconfig
+³   ³   ³       ³   Core.genruntimeconfig.cache
+³   ³   ³       ³   Core.GlobalUsings.g.cs
+³   ³   ³       ³   Core.pdb
+³   ³   ³       ³   Core.sourcelink.json
+³   ³   ³       ³   
+³   ³   ³       ÃÄÄÄref
+³   ³   ³       ³       Core.dll
+³   ³   ³       ³       
+³   ³   ³       ÀÄÄÄrefint
+³   ³   ³               Core.dll
+³   ³   ³               
+³   ³   ÀÄÄÄRelease
+³   ³       ÀÄÄÄnet10.0
+³   ³           ³   .NETCoreApp,Version=v10.0.AssemblyAttributes.cs
+³   ³           ³   Core.AssemblyInfo.cs
+³   ³           ³   Core.AssemblyInfoInputs.cache
+³   ³           ³   Core.assets.cache
+³   ³           ³   Core.csproj.AssemblyReference.cache
+³   ³           ³   Core.csproj.CoreCompileInputs.cache
+³   ³           ³   Core.csproj.FileListAbsolute.txt
+³   ³           ³   Core.dll
+³   ³           ³   Core.GeneratedMSBuildEditorConfig.editorconfig
+³   ³           ³   Core.genruntimeconfig.cache
+³   ³           ³   Core.GlobalUsings.g.cs
+³   ³           ³   Core.pdb
+³   ³           ³   Core.sourcelink.json
+³   ³           ³   
+³   ³           ÃÄÄÄref
+³   ³           ³       Core.dll
+³   ³           ³       
+³   ³           ÀÄÄÄrefint
+³   ³                   Core.dll
+³   ³                   
+³   ÀÄÄÄServices
+³           AuthService.cs
+³           ResidentService.cs
+³           
+ÃÄÄÄDocs
+³   ÃÄÄÄManuales
+³   ÀÄÄÄQA
+³           Asignacion_Chats_Modulo2.txt
+³           Dia1_Cambios_Finales.txt
+³           Dia1_ResumenTecnico.txt
+³           Informe_Tecnico_Modulo3.txt
+³           Infraestructura_CRUD_Residentes_Optimizada_reporte_y_actualizacion_dia2.txt
+³           Infra_Refactor_Log.txt
+³           Infra_Report_Base.txt
+³           Plan_Modulo_CORE_RESIDENTES_Dia3.txt
+³           README_Herramientas.md
+³           Variables_y_Funciones_Modulo2_INFRA_RESIDENTES.txt
+³           
+ÃÄÄÄInfrastructure
+³   ³   Infrastructure.csproj
+³   ³   
+³   ÃÄÄÄbin
+³   ³   ÃÄÄÄDebug
+³   ³   ³   ÀÄÄÄnet10.0
+³   ³   ³       ³   Core.dll
+³   ³   ³       ³   Core.pdb
+³   ³   ³       ³   Infrastructure.deps.json
+³   ³   ³       ³   Infrastructure.dll
+³   ³   ³       ³   Infrastructure.pdb
+³   ³   ³       ³   Infrastructure.runtimeconfig.json
+³   ³   ³       ³   
+³   ³   ³       ÃÄÄÄConfig
+³   ³   ³       ³       DatabaseConfig.json
+³   ³   ³       ³       
+³   ³   ³       ÀÄÄÄLatoFont
+³   ³   ³               Lato-Black.ttf
+³   ³   ³               Lato-BlackItalic.ttf
+³   ³   ³               Lato-Bold.ttf
+³   ³   ³               Lato-BoldItalic.ttf
+³   ³   ³               Lato-ExtraBold.ttf
+³   ³   ³               Lato-ExtraBoldItalic.ttf
+³   ³   ³               Lato-ExtraLight.ttf
+³   ³   ³               Lato-ExtraLightItalic.ttf
+³   ³   ³               Lato-Italic.ttf
+³   ³   ³               Lato-Light.ttf
+³   ³   ³               Lato-LightItalic.ttf
+³   ³   ³               Lato-Medium.ttf
+³   ³   ³               Lato-MediumItalic.ttf
+³   ³   ³               Lato-Regular.ttf
+³   ³   ³               Lato-SemiBold.ttf
+³   ³   ³               Lato-SemiBoldItalic.ttf
+³   ³   ³               Lato-Thin.ttf
+³   ³   ³               Lato-ThinItalic.ttf
+³   ³   ³               OFL.txt
+³   ³   ³               
+³   ³   ÀÄÄÄRelease
+³   ³       ÀÄÄÄnet10.0
+³   ³           ³   Core.dll
+³   ³           ³   Core.pdb
+³   ³           ³   Infrastructure.deps.json
+³   ³           ³   Infrastructure.dll
+³   ³           ³   Infrastructure.pdb
+³   ³           ³   Infrastructure.runtimeconfig.json
+³   ³           ³   
+³   ³           ÃÄÄÄConfig
+³   ³           ³       DatabaseConfig.json
+³   ³           ³       
+³   ³           ÀÄÄÄLatoFont
+³   ³                   Lato-Black.ttf
+³   ³                   Lato-BlackItalic.ttf
+³   ³                   Lato-Bold.ttf
+³   ³                   Lato-BoldItalic.ttf
+³   ³                   Lato-ExtraBold.ttf
+³   ³                   Lato-ExtraBoldItalic.ttf
+³   ³                   Lato-ExtraLight.ttf
+³   ³                   Lato-ExtraLightItalic.ttf
+³   ³                   Lato-Italic.ttf
+³   ³                   Lato-Light.ttf
+³   ³                   Lato-LightItalic.ttf
+³   ³                   Lato-Medium.ttf
+³   ³                   Lato-MediumItalic.ttf
+³   ³                   Lato-Regular.ttf
+³   ³                   Lato-SemiBold.ttf
+³   ³                   Lato-SemiBoldItalic.ttf
+³   ³                   Lato-Thin.ttf
+³   ³                   Lato-ThinItalic.ttf
+³   ³                   OFL.txt
+³   ³                   
+³   ÃÄÄÄConfig
+³   ³       DatabaseConfig.json
+³   ³       
+³   ÃÄÄÄData
+³   ³       AppDbContext.cs
+³   ³       AppDbContextFactory.cs
+³   ³       DatabaseConfig.json
+³   ³       
+³   ÃÄÄÄHelpers
+³   ³       ConfigHelper.cs
+³   ³       
+³   ÃÄÄÄHybrid
+³   ÃÄÄÄintegration
+³   ÃÄÄÄMigrations
+³   ³       20251012052329_InitialCreate.cs
+³   ³       20251012052329_InitialCreate.Designer.cs
+³   ³       20251012063523_Seed_DefaultUsers.cs
+³   ³       20251012063523_Seed_DefaultUsers.Designer.cs
+³   ³       20251013025548_Add_AuthAndResident_Indexes.cs
+³   ³       20251013025548_Add_AuthAndResident_Indexes.Designer.cs
+³   ³       20251016231023_Add_Resident_FotoPath.cs
+³   ³       20251016231023_Add_Resident_FotoPath.Designer.cs
+³   ³       20251016231900_Add_Resident_QrPath.cs
+³   ³       20251016231900_Add_Resident_QrPath.Designer.cs
+³   ³       20251016234953_Add_Resident_PhotoAndQrPath.cs
+³   ³       20251016234953_Add_Resident_PhotoAndQrPath.Designer.cs
+³   ³       20251017051847_Alter_Residente_Observaciones_MaxLength_600.cs
+³   ³       20251017051847_Alter_Residente_Observaciones_MaxLength_600.Designer.cs
+³   ³       20251017060901_Add_Residente_FechaUltimaEdicion.cs
+³   ³       20251017060901_Add_Residente_FechaUltimaEdicion.Designer.cs
+³   ³       AppDbContextModelSnapshot.cs
+³   ³       
+³   ÃÄÄÄobj
+³   ³   ³   Infrastructure.csproj.EntityFrameworkCore.targets
+³   ³   ³   Infrastructure.csproj.nuget.dgspec.json
+³   ³   ³   Infrastructure.csproj.nuget.g.props
+³   ³   ³   Infrastructure.csproj.nuget.g.targets
+³   ³   ³   project.assets.json
+³   ³   ³   project.nuget.cache
+³   ³   ³   
+³   ³   ÃÄÄÄDebug
+³   ³   ³   ÀÄÄÄnet10.0
+³   ³   ³       ³   .NETCoreApp,Version=v10.0.AssemblyAttributes.cs
+³   ³   ³       ³   Infrastr.15EFFBFE.Up2Date
+³   ³   ³       ³   Infrastructure.AssemblyInfo.cs
+³   ³   ³       ³   Infrastructure.AssemblyInfoInputs.cache
+³   ³   ³       ³   Infrastructure.assets.cache
+³   ³   ³       ³   Infrastructure.csproj.AssemblyReference.cache
+³   ³   ³       ³   Infrastructure.csproj.BuildWithSkipAnalyzers
+³   ³   ³       ³   Infrastructure.csproj.CoreCompileInputs.cache
+³   ³   ³       ³   Infrastructure.csproj.FileListAbsolute.txt
+³   ³   ³       ³   Infrastructure.dll
+³   ³   ³       ³   Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+³   ³   ³       ³   Infrastructure.genruntimeconfig.cache
+³   ³   ³       ³   Infrastructure.GlobalUsings.g.cs
+³   ³   ³       ³   Infrastructure.pdb
+³   ³   ³       ³   Infrastructure.sourcelink.json
+³   ³   ³       ³   
+³   ³   ³       ÃÄÄÄref
+³   ³   ³       ³       Infrastructure.dll
+³   ³   ³       ³       
+³   ³   ³       ÀÄÄÄrefint
+³   ³   ³               Infrastructure.dll
+³   ³   ³               
+³   ³   ÀÄÄÄRelease
+³   ³       ÀÄÄÄnet10.0
+³   ³           ³   .NETCoreApp,Version=v10.0.AssemblyAttributes.cs
+³   ³           ³   Infrastr.15EFFBFE.Up2Date
+³   ³           ³   Infrastructure.AssemblyInfo.cs
+³   ³           ³   Infrastructure.AssemblyInfoInputs.cache
+³   ³           ³   Infrastructure.assets.cache
+³   ³           ³   Infrastructure.csproj.AssemblyReference.cache
+³   ³           ³   Infrastructure.csproj.CoreCompileInputs.cache
+³   ³           ³   Infrastructure.csproj.FileListAbsolute.txt
+³   ³           ³   Infrastructure.dll
+³   ³           ³   Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+³   ³           ³   Infrastructure.genruntimeconfig.cache
+³   ³           ³   Infrastructure.GlobalUsings.g.cs
+³   ³           ³   Infrastructure.pdb
+³   ³           ³   Infrastructure.sourcelink.json
+³   ³           ³   
+³   ³           ÃÄÄÄref
+³   ³           ³       Infrastructure.dll
+³   ³           ³       
+³   ³           ÀÄÄÄrefint
+³   ³                   Infrastructure.dll
+³   ³                   
+³   ÃÄÄÄRepositories
+³   ³       GenericRepository.cs
+³   ³       ResidentRepository.cs
+³   ³       UserRepository.cs
+³   ³       
+³   ÀÄÄÄSync
+ÃÄÄÄobj
+³       Presentation.Wpf.EntityFrameworkCore.targets
+³       
+ÀÄÄÄPresentation
+    ³   App.xaml
+    ³   App.xaml.cs
+    ³   AssemblyInfo.cs
+    ³   MainWindow.xaml
+    ³   MainWindow.xaml.cs
+    ³   Presentation.csproj
+    ³   Presentation.csproj.user
+    ³   
+    ÃÄÄÄbin
+    ³   ÃÄÄÄDebug
+    ³   ³   ÀÄÄÄnet10.0-windows
+    ³   ³       ³   Azure.Core.dll
+    ³   ³       ³   Azure.Identity.dll
+    ³   ³       ³   ClosedXML.dll
+    ³   ³       ³   ClosedXML.Parser.dll
+    ³   ³       ³   CommunityToolkit.Mvvm.dll
+    ³   ³       ³   Core.dll
+    ³   ³       ³   Core.pdb
+    ³   ³       ³   DocumentFormat.OpenXml.dll
+    ³   ³       ³   DocumentFormat.OpenXml.Framework.dll
+    ³   ³       ³   ExcelNumberFormat.dll
+    ³   ³       ³   Humanizer.dll
+    ³   ³       ³   Infrastructure.dll
+    ³   ³       ³   Infrastructure.pdb
+    ³   ³       ³   MaterialDesignColors.dll
+    ³   ³       ³   MaterialDesignThemes.Wpf.dll
+    ³   ³       ³   Microsoft.Bcl.AsyncInterfaces.dll
+    ³   ³       ³   Microsoft.Build.Locator.dll
+    ³   ³       ³   Microsoft.CodeAnalysis.CSharp.dll
+    ³   ³       ³   Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+    ³   ³       ³   Microsoft.CodeAnalysis.dll
+    ³   ³       ³   Microsoft.CodeAnalysis.Workspaces.dll
+    ³   ³       ³   Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.dll
+    ³   ³       ³   Microsoft.CodeAnalysis.Workspaces.MSBuild.dll
+    ³   ³       ³   Microsoft.Data.SqlClient.dll
+    ³   ³       ³   Microsoft.Data.Sqlite.dll
+    ³   ³       ³   Microsoft.EntityFrameworkCore.Abstractions.dll
+    ³   ³       ³   Microsoft.EntityFrameworkCore.Design.dll
+    ³   ³       ³   Microsoft.EntityFrameworkCore.dll
+    ³   ³       ³   Microsoft.EntityFrameworkCore.Relational.dll
+    ³   ³       ³   Microsoft.EntityFrameworkCore.Sqlite.dll
+    ³   ³       ³   Microsoft.EntityFrameworkCore.SqlServer.dll
+    ³   ³       ³   Microsoft.Extensions.Caching.Abstractions.dll
+    ³   ³       ³   Microsoft.Extensions.Caching.Memory.dll
+    ³   ³       ³   Microsoft.Extensions.Configuration.Abstractions.dll
+    ³   ³       ³   Microsoft.Extensions.Configuration.dll
+    ³   ³       ³   Microsoft.Extensions.Configuration.FileExtensions.dll
+    ³   ³       ³   Microsoft.Extensions.Configuration.Json.dll
+    ³   ³       ³   Microsoft.Extensions.DependencyInjection.Abstractions.dll
+    ³   ³       ³   Microsoft.Extensions.DependencyInjection.dll
+    ³   ³       ³   Microsoft.Extensions.DependencyModel.dll
+    ³   ³       ³   Microsoft.Extensions.FileProviders.Abstractions.dll
+    ³   ³       ³   Microsoft.Extensions.FileProviders.Physical.dll
+    ³   ³       ³   Microsoft.Extensions.FileSystemGlobbing.dll
+    ³   ³       ³   Microsoft.Extensions.Logging.Abstractions.dll
+    ³   ³       ³   Microsoft.Extensions.Logging.dll
+    ³   ³       ³   Microsoft.Extensions.Options.dll
+    ³   ³       ³   Microsoft.Extensions.Primitives.dll
+    ³   ³       ³   Microsoft.Identity.Client.dll
+    ³   ³       ³   Microsoft.Identity.Client.Extensions.Msal.dll
+    ³   ³       ³   Microsoft.IdentityModel.Abstractions.dll
+    ³   ³       ³   Microsoft.IdentityModel.JsonWebTokens.dll
+    ³   ³       ³   Microsoft.IdentityModel.Logging.dll
+    ³   ³       ³   Microsoft.IdentityModel.Protocols.dll
+    ³   ³       ³   Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+    ³   ³       ³   Microsoft.IdentityModel.Tokens.dll
+    ³   ³       ³   Microsoft.SqlServer.Server.dll
+    ³   ³       ³   Microsoft.Xaml.Behaviors.dll
+    ³   ³       ³   Mono.TextTemplating.dll
+    ³   ³       ³   Presentation.deps.json
+    ³   ³       ³   Presentation.dll
+    ³   ³       ³   Presentation.exe
+    ³   ³       ³   Presentation.pdb
+    ³   ³       ³   Presentation.runtimeconfig.json
+    ³   ³       ³   QRCoder.dll
+    ³   ³       ³   QuestPDF.dll
+    ³   ³       ³   RBush.dll
+    ³   ³       ³   SixLabors.Fonts.dll
+    ³   ³       ³   SQLitePCLRaw.batteries_v2.dll
+    ³   ³       ³   SQLitePCLRaw.core.dll
+    ³   ³       ³   SQLitePCLRaw.provider.e_sqlite3.dll
+    ³   ³       ³   System.ClientModel.dll
+    ³   ³       ³   System.Composition.AttributedModel.dll
+    ³   ³       ³   System.Composition.Convention.dll
+    ³   ³       ³   System.Composition.Hosting.dll
+    ³   ³       ³   System.Composition.Runtime.dll
+    ³   ³       ³   System.Composition.TypedParts.dll
+    ³   ³       ³   System.IdentityModel.Tokens.Jwt.dll
+    ³   ³       ³   System.Memory.Data.dll
+    ³   ³       ³   System.Runtime.Caching.dll
+    ³   ³       ³   
+    ³   ³       ÃÄÄÄConfig
+    ³   ³       ³       DatabaseConfig.json
+    ³   ³       ³       
+    ³   ³       ÃÄÄÄcs
+    ³   ³       ³       Microsoft.CodeAnalysis.CSharp.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.Workspaces.resources.dll
+    ³   ³       ³       
+    ³   ³       ÃÄÄÄde
+    ³   ³       ³       Microsoft.CodeAnalysis.CSharp.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.Workspaces.resources.dll
+    ³   ³       ³       
+    ³   ³       ÃÄÄÄes
+    ³   ³       ³       Microsoft.CodeAnalysis.CSharp.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.Workspaces.resources.dll
+    ³   ³       ³       
+    ³   ³       ÃÄÄÄfr
+    ³   ³       ³       Microsoft.CodeAnalysis.CSharp.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.Workspaces.resources.dll
+    ³   ³       ³       
+    ³   ³       ÃÄÄÄit
+    ³   ³       ³       Microsoft.CodeAnalysis.CSharp.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.Workspaces.resources.dll
+    ³   ³       ³       
+    ³   ³       ÃÄÄÄja
+    ³   ³       ³       Microsoft.CodeAnalysis.CSharp.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.Workspaces.resources.dll
+    ³   ³       ³       
+    ³   ³       ÃÄÄÄko
+    ³   ³       ³       Microsoft.CodeAnalysis.CSharp.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.Workspaces.resources.dll
+    ³   ³       ³       
+    ³   ³       ÃÄÄÄLatoFont
+    ³   ³       ³       Lato-Black.ttf
+    ³   ³       ³       Lato-BlackItalic.ttf
+    ³   ³       ³       Lato-Bold.ttf
+    ³   ³       ³       Lato-BoldItalic.ttf
+    ³   ³       ³       Lato-ExtraBold.ttf
+    ³   ³       ³       Lato-ExtraBoldItalic.ttf
+    ³   ³       ³       Lato-ExtraLight.ttf
+    ³   ³       ³       Lato-ExtraLightItalic.ttf
+    ³   ³       ³       Lato-Italic.ttf
+    ³   ³       ³       Lato-Light.ttf
+    ³   ³       ³       Lato-LightItalic.ttf
+    ³   ³       ³       Lato-Medium.ttf
+    ³   ³       ³       Lato-MediumItalic.ttf
+    ³   ³       ³       Lato-Regular.ttf
+    ³   ³       ³       Lato-SemiBold.ttf
+    ³   ³       ³       Lato-SemiBoldItalic.ttf
+    ³   ³       ³       Lato-Thin.ttf
+    ³   ³       ³       Lato-ThinItalic.ttf
+    ³   ³       ³       OFL.txt
+    ³   ³       ³       
+    ³   ³       ÃÄÄÄpl
+    ³   ³       ³       Microsoft.CodeAnalysis.CSharp.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.Workspaces.resources.dll
+    ³   ³       ³       
+    ³   ³       ÃÄÄÄpt-BR
+    ³   ³       ³       Microsoft.CodeAnalysis.CSharp.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.Workspaces.resources.dll
+    ³   ³       ³       
+    ³   ³       ÃÄÄÄru
+    ³   ³       ³       Microsoft.CodeAnalysis.CSharp.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.Workspaces.resources.dll
+    ³   ³       ³       
+    ³   ³       ÃÄÄÄruntimes
+    ³   ³       ³   ÃÄÄÄbrowser-wasm
+    ³   ³       ³   ³   ÀÄÄÄnativeassets
+    ³   ³       ³   ³       ÀÄÄÄnet9.0
+    ³   ³       ³   ³               e_sqlite3.a
+    ³   ³       ³   ³               
+    ³   ³       ³   ÃÄÄÄlinux-arm
+    ³   ³       ³   ³   ÀÄÄÄnative
+    ³   ³       ³   ³           libe_sqlite3.so
+    ³   ³       ³   ³           
+    ³   ³       ³   ÃÄÄÄlinux-arm64
+    ³   ³       ³   ³   ÀÄÄÄnative
+    ³   ³       ³   ³           libe_sqlite3.so
+    ³   ³       ³   ³           libqpdf.so
+    ³   ³       ³   ³           libQuestPdfSkia.so
+    ³   ³       ³   ³           
+    ³   ³       ³   ÃÄÄÄlinux-armel
+    ³   ³       ³   ³   ÀÄÄÄnative
+    ³   ³       ³   ³           libe_sqlite3.so
+    ³   ³       ³   ³           
+    ³   ³       ³   ÃÄÄÄlinux-mips64
+    ³   ³       ³   ³   ÀÄÄÄnative
+    ³   ³       ³   ³           libe_sqlite3.so
+    ³   ³       ³   ³           
+    ³   ³       ³   ÃÄÄÄlinux-musl-arm
+    ³   ³       ³   ³   ÀÄÄÄnative
+    ³   ³       ³   ³           libe_sqlite3.so
+    ³   ³       ³   ³           
+    ³   ³       ³   ÃÄÄÄlinux-musl-arm64
+    ³   ³       ³   ³   ÀÄÄÄnative
+    ³   ³       ³   ³           libe_sqlite3.so
+    ³   ³       ³   ³           
+    ³   ³       ³   ÃÄÄÄlinux-musl-s390x
+    ³   ³       ³   ³   ÀÄÄÄnative
+    ³   ³       ³   ³           libe_sqlite3.so
+    ³   ³       ³   ³           
+    ³   ³       ³   ÃÄÄÄlinux-musl-x64
+    ³   ³       ³   ³   ÀÄÄÄnative
+    ³   ³       ³   ³           libe_sqlite3.so
+    ³   ³       ³   ³           libqpdf.so
+    ³   ³       ³   ³           libQuestPdfSkia.so
+    ³   ³       ³   ³           
+    ³   ³       ³   ÃÄÄÄlinux-ppc64le
+    ³   ³       ³   ³   ÀÄÄÄnative
+    ³   ³       ³   ³           libe_sqlite3.so
+    ³   ³       ³   ³           
+    ³   ³       ³   ÃÄÄÄlinux-s390x
+    ³   ³       ³   ³   ÀÄÄÄnative
+    ³   ³       ³   ³           libe_sqlite3.so
+    ³   ³       ³   ³           
+    ³   ³       ³   ÃÄÄÄlinux-x64
+    ³   ³       ³   ³   ÀÄÄÄnative
+    ³   ³       ³   ³           libe_sqlite3.so
+    ³   ³       ³   ³           libqpdf.so
+    ³   ³       ³   ³           libQuestPdfSkia.so
+    ³   ³       ³   ³           
+    ³   ³       ³   ÃÄÄÄlinux-x86
+    ³   ³       ³   ³   ÀÄÄÄnative
+    ³   ³       ³   ³           libe_sqlite3.so
+    ³   ³       ³   ³           
+    ³   ³       ³   ÃÄÄÄmaccatalyst-arm64
+    ³   ³       ³   ³   ÀÄÄÄnative
+    ³   ³       ³   ³           libe_sqlite3.dylib
+    ³   ³       ³   ³           
+    ³   ³       ³   ÃÄÄÄmaccatalyst-x64
+    ³   ³       ³   ³   ÀÄÄÄnative
+    ³   ³       ³   ³           libe_sqlite3.dylib
+    ³   ³       ³   ³           
+    ³   ³       ³   ÃÄÄÄosx-arm64
+    ³   ³       ³   ³   ÀÄÄÄnative
+    ³   ³       ³   ³           libe_sqlite3.dylib
+    ³   ³       ³   ³           libqpdf.dylib
+    ³   ³       ³   ³           libQuestPdfSkia.dylib
+    ³   ³       ³   ³           
+    ³   ³       ³   ÃÄÄÄosx-x64
+    ³   ³       ³   ³   ÀÄÄÄnative
+    ³   ³       ³   ³           libe_sqlite3.dylib
+    ³   ³       ³   ³           libqpdf.dylib
+    ³   ³       ³   ³           libQuestPdfSkia.dylib
+    ³   ³       ³   ³           
+    ³   ³       ³   ÃÄÄÄunix
+    ³   ³       ³   ³   ÀÄÄÄlib
+    ³   ³       ³   ³       ÀÄÄÄnet6.0
+    ³   ³       ³   ³               Microsoft.Data.SqlClient.dll
+    ³   ³       ³   ³               
+    ³   ³       ³   ÃÄÄÄwin
+    ³   ³       ³   ³   ÀÄÄÄlib
+    ³   ³       ³   ³       ÀÄÄÄnet6.0
+    ³   ³       ³   ³               Microsoft.Data.SqlClient.dll
+    ³   ³       ³   ³               System.Runtime.Caching.dll
+    ³   ³       ³   ³               
+    ³   ³       ³   ÃÄÄÄwin-arm
+    ³   ³       ³   ³   ÀÄÄÄnative
+    ³   ³       ³   ³           e_sqlite3.dll
+    ³   ³       ³   ³           Microsoft.Data.SqlClient.SNI.dll
+    ³   ³       ³   ³           
+    ³   ³       ³   ÃÄÄÄwin-arm64
+    ³   ³       ³   ³   ÀÄÄÄnative
+    ³   ³       ³   ³           e_sqlite3.dll
+    ³   ³       ³   ³           Microsoft.Data.SqlClient.SNI.dll
+    ³   ³       ³   ³           
+    ³   ³       ³   ÃÄÄÄwin-x64
+    ³   ³       ³   ³   ÀÄÄÄnative
+    ³   ³       ³   ³           e_sqlite3.dll
+    ³   ³       ³   ³           libgcc_s_seh-1.dll
+    ³   ³       ³   ³           libstdc++-6.dll
+    ³   ³       ³   ³           libwinpthread-1.dll
+    ³   ³       ³   ³           Microsoft.Data.SqlClient.SNI.dll
+    ³   ³       ³   ³           qpdf.dll
+    ³   ³       ³   ³           QuestPdfSkia.dll
+    ³   ³       ³   ³           zlib1.dll
+    ³   ³       ³   ³           
+    ³   ³       ³   ÀÄÄÄwin-x86
+    ³   ³       ³       ÀÄÄÄnative
+    ³   ³       ³               e_sqlite3.dll
+    ³   ³       ³               libgcc_s_dw2-1.dll
+    ³   ³       ³               libstdc++-6.dll
+    ³   ³       ³               libwinpthread-1.dll
+    ³   ³       ³               Microsoft.Data.SqlClient.SNI.dll
+    ³   ³       ³               qpdf.dll
+    ³   ³       ³               QuestPdfSkia.dll
+    ³   ³       ³               zlib1.dll
+    ³   ³       ³               
+    ³   ³       ÃÄÄÄtr
+    ³   ³       ³       Microsoft.CodeAnalysis.CSharp.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.Workspaces.resources.dll
+    ³   ³       ³       
+    ³   ³       ÃÄÄÄwin-x86
+    ³   ³       ³   ³   Accessibility.dll
+    ³   ³       ³   ³   Azure.Core.dll
+    ³   ³       ³   ³   Azure.Identity.dll
+    ³   ³       ³   ³   ClosedXML.dll
+    ³   ³       ³   ³   ClosedXML.Parser.dll
+    ³   ³       ³   ³   clretwrc.dll
+    ³   ³       ³   ³   clrgc.dll
+    ³   ³       ³   ³   clrjit.dll
+    ³   ³       ³   ³   CommunityToolkit.Mvvm.dll
+    ³   ³       ³   ³   Core.dll
+    ³   ³       ³   ³   Core.pdb
+    ³   ³       ³   ³   coreclr.dll
+    ³   ³       ³   ³   createdump.exe
+    ³   ³       ³   ³   D3DCompiler_47_cor3.dll
+    ³   ³       ³   ³   DirectWriteForwarder.dll
+    ³   ³       ³   ³   DocumentFormat.OpenXml.dll
+    ³   ³       ³   ³   DocumentFormat.OpenXml.Framework.dll
+    ³   ³       ³   ³   ExcelNumberFormat.dll
+    ³   ³       ³   ³   e_sqlite3.dll
+    ³   ³       ³   ³   hostfxr.dll
+    ³   ³       ³   ³   hostpolicy.dll
+    ³   ³       ³   ³   Humanizer.dll
+    ³   ³       ³   ³   Infrastructure.dll
+    ³   ³       ³   ³   Infrastructure.pdb
+    ³   ³       ³   ³   libgcc_s_dw2-1.dll
+    ³   ³       ³   ³   libstdc++-6.dll
+    ³   ³       ³   ³   libwinpthread-1.dll
+    ³   ³       ³   ³   MaterialDesignColors.dll
+    ³   ³       ³   ³   MaterialDesignThemes.Wpf.dll
+    ³   ³       ³   ³   Microsoft.Bcl.AsyncInterfaces.dll
+    ³   ³       ³   ³   Microsoft.Build.Locator.dll
+    ³   ³       ³   ³   Microsoft.CodeAnalysis.CSharp.dll
+    ³   ³       ³   ³   Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+    ³   ³       ³   ³   Microsoft.CodeAnalysis.dll
+    ³   ³       ³   ³   Microsoft.CodeAnalysis.Workspaces.dll
+    ³   ³       ³   ³   Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.dll
+    ³   ³       ³   ³   Microsoft.CodeAnalysis.Workspaces.MSBuild.dll
+    ³   ³       ³   ³   Microsoft.CSharp.dll
+    ³   ³       ³   ³   Microsoft.Data.SqlClient.dll
+    ³   ³       ³   ³   Microsoft.Data.SqlClient.SNI.dll
+    ³   ³       ³   ³   Microsoft.Data.Sqlite.dll
+    ³   ³       ³   ³   Microsoft.DiaSymReader.Native.x86.dll
+    ³   ³       ³   ³   Microsoft.EntityFrameworkCore.Abstractions.dll
+    ³   ³       ³   ³   Microsoft.EntityFrameworkCore.Design.dll
+    ³   ³       ³   ³   Microsoft.EntityFrameworkCore.dll
+    ³   ³       ³   ³   Microsoft.EntityFrameworkCore.Relational.dll
+    ³   ³       ³   ³   Microsoft.EntityFrameworkCore.Sqlite.dll
+    ³   ³       ³   ³   Microsoft.EntityFrameworkCore.SqlServer.dll
+    ³   ³       ³   ³   Microsoft.Extensions.Caching.Abstractions.dll
+    ³   ³       ³   ³   Microsoft.Extensions.Caching.Memory.dll
+    ³   ³       ³   ³   Microsoft.Extensions.Configuration.Abstractions.dll
+    ³   ³       ³   ³   Microsoft.Extensions.Configuration.dll
+    ³   ³       ³   ³   Microsoft.Extensions.Configuration.FileExtensions.dll
+    ³   ³       ³   ³   Microsoft.Extensions.Configuration.Json.dll
+    ³   ³       ³   ³   Microsoft.Extensions.DependencyInjection.Abstractions.dll
+    ³   ³       ³   ³   Microsoft.Extensions.DependencyInjection.dll
+    ³   ³       ³   ³   Microsoft.Extensions.DependencyModel.dll
+    ³   ³       ³   ³   Microsoft.Extensions.FileProviders.Abstractions.dll
+    ³   ³       ³   ³   Microsoft.Extensions.FileProviders.Physical.dll
+    ³   ³       ³   ³   Microsoft.Extensions.FileSystemGlobbing.dll
+    ³   ³       ³   ³   Microsoft.Extensions.Logging.Abstractions.dll
+    ³   ³       ³   ³   Microsoft.Extensions.Logging.dll
+    ³   ³       ³   ³   Microsoft.Extensions.Options.dll
+    ³   ³       ³   ³   Microsoft.Extensions.Primitives.dll
+    ³   ³       ³   ³   Microsoft.Identity.Client.dll
+    ³   ³       ³   ³   Microsoft.Identity.Client.Extensions.Msal.dll
+    ³   ³       ³   ³   Microsoft.IdentityModel.Abstractions.dll
+    ³   ³       ³   ³   Microsoft.IdentityModel.JsonWebTokens.dll
+    ³   ³       ³   ³   Microsoft.IdentityModel.Logging.dll
+    ³   ³       ³   ³   Microsoft.IdentityModel.Protocols.dll
+    ³   ³       ³   ³   Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+    ³   ³       ³   ³   Microsoft.IdentityModel.Tokens.dll
+    ³   ³       ³   ³   Microsoft.SqlServer.Server.dll
+    ³   ³       ³   ³   Microsoft.VisualBasic.Core.dll
+    ³   ³       ³   ³   Microsoft.VisualBasic.dll
+    ³   ³       ³   ³   Microsoft.Win32.Primitives.dll
+    ³   ³       ³   ³   Microsoft.Win32.Registry.AccessControl.dll
+    ³   ³       ³   ³   Microsoft.Win32.Registry.dll
+    ³   ³       ³   ³   Microsoft.Win32.SystemEvents.dll
+    ³   ³       ³   ³   Microsoft.Xaml.Behaviors.dll
+    ³   ³       ³   ³   Mono.TextTemplating.dll
+    ³   ³       ³   ³   mscordaccore.dll
+    ³   ³       ³   ³   mscordaccore_x86_x86_10.0.25.45207.dll
+    ³   ³       ³   ³   mscordbi.dll
+    ³   ³       ³   ³   mscorlib.dll
+    ³   ³       ³   ³   mscorrc.dll
+    ³   ³       ³   ³   msquic.dll
+    ³   ³       ³   ³   netstandard.dll
+    ³   ³       ³   ³   PenImc_cor3.dll
+    ³   ³       ³   ³   Presentation.deps.json
+    ³   ³       ³   ³   Presentation.dll
+    ³   ³       ³   ³   Presentation.exe
+    ³   ³       ³   ³   Presentation.pdb
+    ³   ³       ³   ³   Presentation.runtimeconfig.json
+    ³   ³       ³   ³   PresentationCore.dll
+    ³   ³       ³   ³   PresentationFramework-SystemCore.dll
+    ³   ³       ³   ³   PresentationFramework-SystemData.dll
+    ³   ³       ³   ³   PresentationFramework-SystemDrawing.dll
+    ³   ³       ³   ³   PresentationFramework-SystemXml.dll
+    ³   ³       ³   ³   PresentationFramework-SystemXmlLinq.dll
+    ³   ³       ³   ³   PresentationFramework.Aero.dll
+    ³   ³       ³   ³   PresentationFramework.Aero2.dll
+    ³   ³       ³   ³   PresentationFramework.AeroLite.dll
+    ³   ³       ³   ³   PresentationFramework.Classic.dll
+    ³   ³       ³   ³   PresentationFramework.dll
+    ³   ³       ³   ³   PresentationFramework.Fluent.dll
+    ³   ³       ³   ³   PresentationFramework.Luna.dll
+    ³   ³       ³   ³   PresentationFramework.Royale.dll
+    ³   ³       ³   ³   PresentationNative_cor3.dll
+    ³   ³       ³   ³   PresentationUI.dll
+    ³   ³       ³   ³   qpdf.dll
+    ³   ³       ³   ³   QRCoder.dll
+    ³   ³       ³   ³   QuestPDF.dll
+    ³   ³       ³   ³   QuestPdfSkia.dll
+    ³   ³       ³   ³   RBush.dll
+    ³   ³       ³   ³   ReachFramework.dll
+    ³   ³       ³   ³   SixLabors.Fonts.dll
+    ³   ³       ³   ³   SQLitePCLRaw.batteries_v2.dll
+    ³   ³       ³   ³   SQLitePCLRaw.core.dll
+    ³   ³       ³   ³   SQLitePCLRaw.provider.e_sqlite3.dll
+    ³   ³       ³   ³   System.AppContext.dll
+    ³   ³       ³   ³   System.Buffers.dll
+    ³   ³       ³   ³   System.ClientModel.dll
+    ³   ³       ³   ³   System.CodeDom.dll
+    ³   ³       ³   ³   System.Collections.Concurrent.dll
+    ³   ³       ³   ³   System.Collections.dll
+    ³   ³       ³   ³   System.Collections.Immutable.dll
+    ³   ³       ³   ³   System.Collections.NonGeneric.dll
+    ³   ³       ³   ³   System.Collections.Specialized.dll
+    ³   ³       ³   ³   System.ComponentModel.Annotations.dll
+    ³   ³       ³   ³   System.ComponentModel.DataAnnotations.dll
+    ³   ³       ³   ³   System.ComponentModel.dll
+    ³   ³       ³   ³   System.ComponentModel.EventBasedAsync.dll
+    ³   ³       ³   ³   System.ComponentModel.Primitives.dll
+    ³   ³       ³   ³   System.ComponentModel.TypeConverter.dll
+    ³   ³       ³   ³   System.Composition.AttributedModel.dll
+    ³   ³       ³   ³   System.Composition.Convention.dll
+    ³   ³       ³   ³   System.Composition.Hosting.dll
+    ³   ³       ³   ³   System.Composition.Runtime.dll
+    ³   ³       ³   ³   System.Composition.TypedParts.dll
+    ³   ³       ³   ³   System.Configuration.ConfigurationManager.dll
+    ³   ³       ³   ³   System.Configuration.dll
+    ³   ³       ³   ³   System.Console.dll
+    ³   ³       ³   ³   System.Core.dll
+    ³   ³       ³   ³   System.Data.Common.dll
+    ³   ³       ³   ³   System.Data.DataSetExtensions.dll
+    ³   ³       ³   ³   System.Data.dll
+    ³   ³       ³   ³   System.Diagnostics.Contracts.dll
+    ³   ³       ³   ³   System.Diagnostics.Debug.dll
+    ³   ³       ³   ³   System.Diagnostics.DiagnosticSource.dll
+    ³   ³       ³   ³   System.Diagnostics.EventLog.dll
+    ³   ³       ³   ³   System.Diagnostics.EventLog.Messages.dll
+    ³   ³       ³   ³   System.Diagnostics.FileVersionInfo.dll
+    ³   ³       ³   ³   System.Diagnostics.PerformanceCounter.dll
+    ³   ³       ³   ³   System.Diagnostics.Process.dll
+    ³   ³       ³   ³   System.Diagnostics.StackTrace.dll
+    ³   ³       ³   ³   System.Diagnostics.TextWriterTraceListener.dll
+    ³   ³       ³   ³   System.Diagnostics.Tools.dll
+    ³   ³       ³   ³   System.Diagnostics.TraceSource.dll
+    ³   ³       ³   ³   System.Diagnostics.Tracing.dll
+    ³   ³       ³   ³   System.DirectoryServices.dll
+    ³   ³       ³   ³   System.dll
+    ³   ³       ³   ³   System.Drawing.Common.dll
+    ³   ³       ³   ³   System.Drawing.dll
+    ³   ³       ³   ³   System.Drawing.Primitives.dll
+    ³   ³       ³   ³   System.Dynamic.Runtime.dll
+    ³   ³       ³   ³   System.Formats.Asn1.dll
+    ³   ³       ³   ³   System.Formats.Nrbf.dll
+    ³   ³       ³   ³   System.Formats.Tar.dll
+    ³   ³       ³   ³   System.Globalization.Calendars.dll
+    ³   ³       ³   ³   System.Globalization.dll
+    ³   ³       ³   ³   System.Globalization.Extensions.dll
+    ³   ³       ³   ³   System.IdentityModel.Tokens.Jwt.dll
+    ³   ³       ³   ³   System.IO.Compression.Brotli.dll
+    ³   ³       ³   ³   System.IO.Compression.dll
+    ³   ³       ³   ³   System.IO.Compression.FileSystem.dll
+    ³   ³       ³   ³   System.IO.Compression.Native.dll
+    ³   ³       ³   ³   System.IO.Compression.ZipFile.dll
+    ³   ³       ³   ³   System.IO.dll
+    ³   ³       ³   ³   System.IO.FileSystem.AccessControl.dll
+    ³   ³       ³   ³   System.IO.FileSystem.dll
+    ³   ³       ³   ³   System.IO.FileSystem.DriveInfo.dll
+    ³   ³       ³   ³   System.IO.FileSystem.Primitives.dll
+    ³   ³       ³   ³   System.IO.FileSystem.Watcher.dll
+    ³   ³       ³   ³   System.IO.IsolatedStorage.dll
+    ³   ³       ³   ³   System.IO.MemoryMappedFiles.dll
+    ³   ³       ³   ³   System.IO.Packaging.dll
+    ³   ³       ³   ³   System.IO.Pipelines.dll
+    ³   ³       ³   ³   System.IO.Pipes.AccessControl.dll
+    ³   ³       ³   ³   System.IO.Pipes.dll
+    ³   ³       ³   ³   System.IO.UnmanagedMemoryStream.dll
+    ³   ³       ³   ³   System.Linq.AsyncEnumerable.dll
+    ³   ³       ³   ³   System.Linq.dll
+    ³   ³       ³   ³   System.Linq.Expressions.dll
+    ³   ³       ³   ³   System.Linq.Parallel.dll
+    ³   ³       ³   ³   System.Linq.Queryable.dll
+    ³   ³       ³   ³   System.Memory.Data.dll
+    ³   ³       ³   ³   System.Memory.dll
+    ³   ³       ³   ³   System.Net.dll
+    ³   ³       ³   ³   System.Net.Http.dll
+    ³   ³       ³   ³   System.Net.Http.Json.dll
+    ³   ³       ³   ³   System.Net.HttpListener.dll
+    ³   ³       ³   ³   System.Net.Mail.dll
+    ³   ³       ³   ³   System.Net.NameResolution.dll
+    ³   ³       ³   ³   System.Net.NetworkInformation.dll
+    ³   ³       ³   ³   System.Net.Ping.dll
+    ³   ³       ³   ³   System.Net.Primitives.dll
+    ³   ³       ³   ³   System.Net.Quic.dll
+    ³   ³       ³   ³   System.Net.Requests.dll
+    ³   ³       ³   ³   System.Net.Security.dll
+    ³   ³       ³   ³   System.Net.ServerSentEvents.dll
+    ³   ³       ³   ³   System.Net.ServicePoint.dll
+    ³   ³       ³   ³   System.Net.Sockets.dll
+    ³   ³       ³   ³   System.Net.WebClient.dll
+    ³   ³       ³   ³   System.Net.WebHeaderCollection.dll
+    ³   ³       ³   ³   System.Net.WebProxy.dll
+    ³   ³       ³   ³   System.Net.WebSockets.Client.dll
+    ³   ³       ³   ³   System.Net.WebSockets.dll
+    ³   ³       ³   ³   System.Numerics.dll
+    ³   ³       ³   ³   System.Numerics.Vectors.dll
+    ³   ³       ³   ³   System.ObjectModel.dll
+    ³   ³       ³   ³   System.Printing.dll
+    ³   ³       ³   ³   System.Private.CoreLib.dll
+    ³   ³       ³   ³   System.Private.DataContractSerialization.dll
+    ³   ³       ³   ³   System.Private.Uri.dll
+    ³   ³       ³   ³   System.Private.Windows.Core.dll
+    ³   ³       ³   ³   System.Private.Xml.dll
+    ³   ³       ³   ³   System.Private.Xml.Linq.dll
+    ³   ³       ³   ³   System.Reflection.DispatchProxy.dll
+    ³   ³       ³   ³   System.Reflection.dll
+    ³   ³       ³   ³   System.Reflection.Emit.dll
+    ³   ³       ³   ³   System.Reflection.Emit.ILGeneration.dll
+    ³   ³       ³   ³   System.Reflection.Emit.Lightweight.dll
+    ³   ³       ³   ³   System.Reflection.Extensions.dll
+    ³   ³       ³   ³   System.Reflection.Metadata.dll
+    ³   ³       ³   ³   System.Reflection.Primitives.dll
+    ³   ³       ³   ³   System.Reflection.TypeExtensions.dll
+    ³   ³       ³   ³   System.Resources.Extensions.dll
+    ³   ³       ³   ³   System.Resources.Reader.dll
+    ³   ³       ³   ³   System.Resources.ResourceManager.dll
+    ³   ³       ³   ³   System.Resources.Writer.dll
+    ³   ³       ³   ³   System.Runtime.Caching.dll
+    ³   ³       ³   ³   System.Runtime.CompilerServices.Unsafe.dll
+    ³   ³       ³   ³   System.Runtime.CompilerServices.VisualC.dll
+    ³   ³       ³   ³   System.Runtime.dll
+    ³   ³       ³   ³   System.Runtime.Extensions.dll
+    ³   ³       ³   ³   System.Runtime.Handles.dll
+    ³   ³       ³   ³   System.Runtime.InteropServices.dll
+    ³   ³       ³   ³   System.Runtime.InteropServices.JavaScript.dll
+    ³   ³       ³   ³   System.Runtime.InteropServices.RuntimeInformation.dll
+    ³   ³       ³   ³   System.Runtime.Intrinsics.dll
+    ³   ³       ³   ³   System.Runtime.Loader.dll
+    ³   ³       ³   ³   System.Runtime.Numerics.dll
+    ³   ³       ³   ³   System.Runtime.Serialization.dll
+    ³   ³       ³   ³   System.Runtime.Serialization.Formatters.dll
+    ³   ³       ³   ³   System.Runtime.Serialization.Json.dll
+    ³   ³       ³   ³   System.Runtime.Serialization.Primitives.dll
+    ³   ³       ³   ³   System.Runtime.Serialization.Xml.dll
+    ³   ³       ³   ³   System.Security.AccessControl.dll
+    ³   ³       ³   ³   System.Security.Claims.dll
+    ³   ³       ³   ³   System.Security.Cryptography.Algorithms.dll
+    ³   ³       ³   ³   System.Security.Cryptography.Cng.dll
+    ³   ³       ³   ³   System.Security.Cryptography.Csp.dll
+    ³   ³       ³   ³   System.Security.Cryptography.dll
+    ³   ³       ³   ³   System.Security.Cryptography.Encoding.dll
+    ³   ³       ³   ³   System.Security.Cryptography.OpenSsl.dll
+    ³   ³       ³   ³   System.Security.Cryptography.Pkcs.dll
+    ³   ³       ³   ³   System.Security.Cryptography.Primitives.dll
+    ³   ³       ³   ³   System.Security.Cryptography.ProtectedData.dll
+    ³   ³       ³   ³   System.Security.Cryptography.X509Certificates.dll
+    ³   ³       ³   ³   System.Security.Cryptography.Xml.dll
+    ³   ³       ³   ³   System.Security.dll
+    ³   ³       ³   ³   System.Security.Permissions.dll
+    ³   ³       ³   ³   System.Security.Principal.dll
+    ³   ³       ³   ³   System.Security.Principal.Windows.dll
+    ³   ³       ³   ³   System.Security.SecureString.dll
+    ³   ³       ³   ³   System.ServiceModel.Web.dll
+    ³   ³       ³   ³   System.ServiceProcess.dll
+    ³   ³       ³   ³   System.Text.Encoding.CodePages.dll
+    ³   ³       ³   ³   System.Text.Encoding.dll
+    ³   ³       ³   ³   System.Text.Encoding.Extensions.dll
+    ³   ³       ³   ³   System.Text.Encodings.Web.dll
+    ³   ³       ³   ³   System.Text.Json.dll
+    ³   ³       ³   ³   System.Text.RegularExpressions.dll
+    ³   ³       ³   ³   System.Threading.AccessControl.dll
+    ³   ³       ³   ³   System.Threading.Channels.dll
+    ³   ³       ³   ³   System.Threading.dll
+    ³   ³       ³   ³   System.Threading.Overlapped.dll
+    ³   ³       ³   ³   System.Threading.Tasks.Dataflow.dll
+    ³   ³       ³   ³   System.Threading.Tasks.dll
+    ³   ³       ³   ³   System.Threading.Tasks.Extensions.dll
+    ³   ³       ³   ³   System.Threading.Tasks.Parallel.dll
+    ³   ³       ³   ³   System.Threading.Thread.dll
+    ³   ³       ³   ³   System.Threading.ThreadPool.dll
+    ³   ³       ³   ³   System.Threading.Timer.dll
+    ³   ³       ³   ³   System.Transactions.dll
+    ³   ³       ³   ³   System.Transactions.Local.dll
+    ³   ³       ³   ³   System.ValueTuple.dll
+    ³   ³       ³   ³   System.Web.dll
+    ³   ³       ³   ³   System.Web.HttpUtility.dll
+    ³   ³       ³   ³   System.Windows.Controls.Ribbon.dll
+    ³   ³       ³   ³   System.Windows.dll
+    ³   ³       ³   ³   System.Windows.Extensions.dll
+    ³   ³       ³   ³   System.Windows.Input.Manipulations.dll
+    ³   ³       ³   ³   System.Windows.Presentation.dll
+    ³   ³       ³   ³   System.Windows.Primitives.dll
+    ³   ³       ³   ³   System.Xaml.dll
+    ³   ³       ³   ³   System.Xml.dll
+    ³   ³       ³   ³   System.Xml.Linq.dll
+    ³   ³       ³   ³   System.Xml.ReaderWriter.dll
+    ³   ³       ³   ³   System.Xml.Serialization.dll
+    ³   ³       ³   ³   System.Xml.XDocument.dll
+    ³   ³       ³   ³   System.Xml.XmlDocument.dll
+    ³   ³       ³   ³   System.Xml.XmlSerializer.dll
+    ³   ³       ³   ³   System.Xml.XPath.dll
+    ³   ³       ³   ³   System.Xml.XPath.XDocument.dll
+    ³   ³       ³   ³   UIAutomationClient.dll
+    ³   ³       ³   ³   UIAutomationClientSideProviders.dll
+    ³   ³       ³   ³   UIAutomationProvider.dll
+    ³   ³       ³   ³   UIAutomationTypes.dll
+    ³   ³       ³   ³   vcruntime140_cor3.dll
+    ³   ³       ³   ³   WindowsBase.dll
+    ³   ³       ³   ³   wpfgfx_cor3.dll
+    ³   ³       ³   ³   zlib1.dll
+    ³   ³       ³   ³   
+    ³   ³       ³   ÃÄÄÄConfig
+    ³   ³       ³   ³       DatabaseConfig.json
+    ³   ³       ³   ³       
+    ³   ³       ³   ÃÄÄÄcs
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.CSharp.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.Workspaces.resources.dll
+    ³   ³       ³   ³       PresentationCore.resources.dll
+    ³   ³       ³   ³       PresentationFramework.resources.dll
+    ³   ³       ³   ³       PresentationUI.resources.dll
+    ³   ³       ³   ³       ReachFramework.resources.dll
+    ³   ³       ³   ³       System.Windows.Controls.Ribbon.resources.dll
+    ³   ³       ³   ³       System.Windows.Input.Manipulations.resources.dll
+    ³   ³       ³   ³       System.Xaml.resources.dll
+    ³   ³       ³   ³       UIAutomationClient.resources.dll
+    ³   ³       ³   ³       UIAutomationClientSideProviders.resources.dll
+    ³   ³       ³   ³       UIAutomationProvider.resources.dll
+    ³   ³       ³   ³       UIAutomationTypes.resources.dll
+    ³   ³       ³   ³       WindowsBase.resources.dll
+    ³   ³       ³   ³       
+    ³   ³       ³   ÃÄÄÄde
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.CSharp.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.Workspaces.resources.dll
+    ³   ³       ³   ³       PresentationCore.resources.dll
+    ³   ³       ³   ³       PresentationFramework.resources.dll
+    ³   ³       ³   ³       PresentationUI.resources.dll
+    ³   ³       ³   ³       ReachFramework.resources.dll
+    ³   ³       ³   ³       System.Windows.Controls.Ribbon.resources.dll
+    ³   ³       ³   ³       System.Windows.Input.Manipulations.resources.dll
+    ³   ³       ³   ³       System.Xaml.resources.dll
+    ³   ³       ³   ³       UIAutomationClient.resources.dll
+    ³   ³       ³   ³       UIAutomationClientSideProviders.resources.dll
+    ³   ³       ³   ³       UIAutomationProvider.resources.dll
+    ³   ³       ³   ³       UIAutomationTypes.resources.dll
+    ³   ³       ³   ³       WindowsBase.resources.dll
+    ³   ³       ³   ³       
+    ³   ³       ³   ÃÄÄÄes
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.CSharp.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.Workspaces.resources.dll
+    ³   ³       ³   ³       PresentationCore.resources.dll
+    ³   ³       ³   ³       PresentationFramework.resources.dll
+    ³   ³       ³   ³       PresentationUI.resources.dll
+    ³   ³       ³   ³       ReachFramework.resources.dll
+    ³   ³       ³   ³       System.Windows.Controls.Ribbon.resources.dll
+    ³   ³       ³   ³       System.Windows.Input.Manipulations.resources.dll
+    ³   ³       ³   ³       System.Xaml.resources.dll
+    ³   ³       ³   ³       UIAutomationClient.resources.dll
+    ³   ³       ³   ³       UIAutomationClientSideProviders.resources.dll
+    ³   ³       ³   ³       UIAutomationProvider.resources.dll
+    ³   ³       ³   ³       UIAutomationTypes.resources.dll
+    ³   ³       ³   ³       WindowsBase.resources.dll
+    ³   ³       ³   ³       
+    ³   ³       ³   ÃÄÄÄfr
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.CSharp.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.Workspaces.resources.dll
+    ³   ³       ³   ³       PresentationCore.resources.dll
+    ³   ³       ³   ³       PresentationFramework.resources.dll
+    ³   ³       ³   ³       PresentationUI.resources.dll
+    ³   ³       ³   ³       ReachFramework.resources.dll
+    ³   ³       ³   ³       System.Windows.Controls.Ribbon.resources.dll
+    ³   ³       ³   ³       System.Windows.Input.Manipulations.resources.dll
+    ³   ³       ³   ³       System.Xaml.resources.dll
+    ³   ³       ³   ³       UIAutomationClient.resources.dll
+    ³   ³       ³   ³       UIAutomationClientSideProviders.resources.dll
+    ³   ³       ³   ³       UIAutomationProvider.resources.dll
+    ³   ³       ³   ³       UIAutomationTypes.resources.dll
+    ³   ³       ³   ³       WindowsBase.resources.dll
+    ³   ³       ³   ³       
+    ³   ³       ³   ÃÄÄÄit
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.CSharp.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.Workspaces.resources.dll
+    ³   ³       ³   ³       PresentationCore.resources.dll
+    ³   ³       ³   ³       PresentationFramework.resources.dll
+    ³   ³       ³   ³       PresentationUI.resources.dll
+    ³   ³       ³   ³       ReachFramework.resources.dll
+    ³   ³       ³   ³       System.Windows.Controls.Ribbon.resources.dll
+    ³   ³       ³   ³       System.Windows.Input.Manipulations.resources.dll
+    ³   ³       ³   ³       System.Xaml.resources.dll
+    ³   ³       ³   ³       UIAutomationClient.resources.dll
+    ³   ³       ³   ³       UIAutomationClientSideProviders.resources.dll
+    ³   ³       ³   ³       UIAutomationProvider.resources.dll
+    ³   ³       ³   ³       UIAutomationTypes.resources.dll
+    ³   ³       ³   ³       WindowsBase.resources.dll
+    ³   ³       ³   ³       
+    ³   ³       ³   ÃÄÄÄja
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.CSharp.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.Workspaces.resources.dll
+    ³   ³       ³   ³       PresentationCore.resources.dll
+    ³   ³       ³   ³       PresentationFramework.resources.dll
+    ³   ³       ³   ³       PresentationUI.resources.dll
+    ³   ³       ³   ³       ReachFramework.resources.dll
+    ³   ³       ³   ³       System.Windows.Controls.Ribbon.resources.dll
+    ³   ³       ³   ³       System.Windows.Input.Manipulations.resources.dll
+    ³   ³       ³   ³       System.Xaml.resources.dll
+    ³   ³       ³   ³       UIAutomationClient.resources.dll
+    ³   ³       ³   ³       UIAutomationClientSideProviders.resources.dll
+    ³   ³       ³   ³       UIAutomationProvider.resources.dll
+    ³   ³       ³   ³       UIAutomationTypes.resources.dll
+    ³   ³       ³   ³       WindowsBase.resources.dll
+    ³   ³       ³   ³       
+    ³   ³       ³   ÃÄÄÄko
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.CSharp.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.Workspaces.resources.dll
+    ³   ³       ³   ³       PresentationCore.resources.dll
+    ³   ³       ³   ³       PresentationFramework.resources.dll
+    ³   ³       ³   ³       PresentationUI.resources.dll
+    ³   ³       ³   ³       ReachFramework.resources.dll
+    ³   ³       ³   ³       System.Windows.Controls.Ribbon.resources.dll
+    ³   ³       ³   ³       System.Windows.Input.Manipulations.resources.dll
+    ³   ³       ³   ³       System.Xaml.resources.dll
+    ³   ³       ³   ³       UIAutomationClient.resources.dll
+    ³   ³       ³   ³       UIAutomationClientSideProviders.resources.dll
+    ³   ³       ³   ³       UIAutomationProvider.resources.dll
+    ³   ³       ³   ³       UIAutomationTypes.resources.dll
+    ³   ³       ³   ³       WindowsBase.resources.dll
+    ³   ³       ³   ³       
+    ³   ³       ³   ÃÄÄÄLatoFont
+    ³   ³       ³   ³       Lato-Black.ttf
+    ³   ³       ³   ³       Lato-BlackItalic.ttf
+    ³   ³       ³   ³       Lato-Bold.ttf
+    ³   ³       ³   ³       Lato-BoldItalic.ttf
+    ³   ³       ³   ³       Lato-ExtraBold.ttf
+    ³   ³       ³   ³       Lato-ExtraBoldItalic.ttf
+    ³   ³       ³   ³       Lato-ExtraLight.ttf
+    ³   ³       ³   ³       Lato-ExtraLightItalic.ttf
+    ³   ³       ³   ³       Lato-Italic.ttf
+    ³   ³       ³   ³       Lato-Light.ttf
+    ³   ³       ³   ³       Lato-LightItalic.ttf
+    ³   ³       ³   ³       Lato-Medium.ttf
+    ³   ³       ³   ³       Lato-MediumItalic.ttf
+    ³   ³       ³   ³       Lato-Regular.ttf
+    ³   ³       ³   ³       Lato-SemiBold.ttf
+    ³   ³       ³   ³       Lato-SemiBoldItalic.ttf
+    ³   ³       ³   ³       Lato-Thin.ttf
+    ³   ³       ³   ³       Lato-ThinItalic.ttf
+    ³   ³       ³   ³       OFL.txt
+    ³   ³       ³   ³       
+    ³   ³       ³   ÃÄÄÄpl
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.CSharp.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.Workspaces.resources.dll
+    ³   ³       ³   ³       PresentationCore.resources.dll
+    ³   ³       ³   ³       PresentationFramework.resources.dll
+    ³   ³       ³   ³       PresentationUI.resources.dll
+    ³   ³       ³   ³       ReachFramework.resources.dll
+    ³   ³       ³   ³       System.Windows.Controls.Ribbon.resources.dll
+    ³   ³       ³   ³       System.Windows.Input.Manipulations.resources.dll
+    ³   ³       ³   ³       System.Xaml.resources.dll
+    ³   ³       ³   ³       UIAutomationClient.resources.dll
+    ³   ³       ³   ³       UIAutomationClientSideProviders.resources.dll
+    ³   ³       ³   ³       UIAutomationProvider.resources.dll
+    ³   ³       ³   ³       UIAutomationTypes.resources.dll
+    ³   ³       ³   ³       WindowsBase.resources.dll
+    ³   ³       ³   ³       
+    ³   ³       ³   ÃÄÄÄpt-BR
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.CSharp.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.Workspaces.resources.dll
+    ³   ³       ³   ³       PresentationCore.resources.dll
+    ³   ³       ³   ³       PresentationFramework.resources.dll
+    ³   ³       ³   ³       PresentationUI.resources.dll
+    ³   ³       ³   ³       ReachFramework.resources.dll
+    ³   ³       ³   ³       System.Windows.Controls.Ribbon.resources.dll
+    ³   ³       ³   ³       System.Windows.Input.Manipulations.resources.dll
+    ³   ³       ³   ³       System.Xaml.resources.dll
+    ³   ³       ³   ³       UIAutomationClient.resources.dll
+    ³   ³       ³   ³       UIAutomationClientSideProviders.resources.dll
+    ³   ³       ³   ³       UIAutomationProvider.resources.dll
+    ³   ³       ³   ³       UIAutomationTypes.resources.dll
+    ³   ³       ³   ³       WindowsBase.resources.dll
+    ³   ³       ³   ³       
+    ³   ³       ³   ÃÄÄÄru
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.CSharp.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.Workspaces.resources.dll
+    ³   ³       ³   ³       PresentationCore.resources.dll
+    ³   ³       ³   ³       PresentationFramework.resources.dll
+    ³   ³       ³   ³       PresentationUI.resources.dll
+    ³   ³       ³   ³       ReachFramework.resources.dll
+    ³   ³       ³   ³       System.Windows.Controls.Ribbon.resources.dll
+    ³   ³       ³   ³       System.Windows.Input.Manipulations.resources.dll
+    ³   ³       ³   ³       System.Xaml.resources.dll
+    ³   ³       ³   ³       UIAutomationClient.resources.dll
+    ³   ³       ³   ³       UIAutomationClientSideProviders.resources.dll
+    ³   ³       ³   ³       UIAutomationProvider.resources.dll
+    ³   ³       ³   ³       UIAutomationTypes.resources.dll
+    ³   ³       ³   ³       WindowsBase.resources.dll
+    ³   ³       ³   ³       
+    ³   ³       ³   ÃÄÄÄtr
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.CSharp.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.Workspaces.resources.dll
+    ³   ³       ³   ³       PresentationCore.resources.dll
+    ³   ³       ³   ³       PresentationFramework.resources.dll
+    ³   ³       ³   ³       PresentationUI.resources.dll
+    ³   ³       ³   ³       ReachFramework.resources.dll
+    ³   ³       ³   ³       System.Windows.Controls.Ribbon.resources.dll
+    ³   ³       ³   ³       System.Windows.Input.Manipulations.resources.dll
+    ³   ³       ³   ³       System.Xaml.resources.dll
+    ³   ³       ³   ³       UIAutomationClient.resources.dll
+    ³   ³       ³   ³       UIAutomationClientSideProviders.resources.dll
+    ³   ³       ³   ³       UIAutomationProvider.resources.dll
+    ³   ³       ³   ³       UIAutomationTypes.resources.dll
+    ³   ³       ³   ³       WindowsBase.resources.dll
+    ³   ³       ³   ³       
+    ³   ³       ³   ÃÄÄÄzh-Hans
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.CSharp.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+    ³   ³       ³   ³       Microsoft.CodeAnalysis.Workspaces.resources.dll
+    ³   ³       ³   ³       PresentationCore.resources.dll
+    ³   ³       ³   ³       PresentationFramework.resources.dll
+    ³   ³       ³   ³       PresentationUI.resources.dll
+    ³   ³       ³   ³       ReachFramework.resources.dll
+    ³   ³       ³   ³       System.Windows.Controls.Ribbon.resources.dll
+    ³   ³       ³   ³       System.Windows.Input.Manipulations.resources.dll
+    ³   ³       ³   ³       System.Xaml.resources.dll
+    ³   ³       ³   ³       UIAutomationClient.resources.dll
+    ³   ³       ³   ³       UIAutomationClientSideProviders.resources.dll
+    ³   ³       ³   ³       UIAutomationProvider.resources.dll
+    ³   ³       ³   ³       UIAutomationTypes.resources.dll
+    ³   ³       ³   ³       WindowsBase.resources.dll
+    ³   ³       ³   ³       
+    ³   ³       ³   ÀÄÄÄzh-Hant
+    ³   ³       ³           Microsoft.CodeAnalysis.CSharp.resources.dll
+    ³   ³       ³           Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+    ³   ³       ³           Microsoft.CodeAnalysis.resources.dll
+    ³   ³       ³           Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+    ³   ³       ³           Microsoft.CodeAnalysis.Workspaces.resources.dll
+    ³   ³       ³           PresentationCore.resources.dll
+    ³   ³       ³           PresentationFramework.resources.dll
+    ³   ³       ³           PresentationUI.resources.dll
+    ³   ³       ³           ReachFramework.resources.dll
+    ³   ³       ³           System.Windows.Controls.Ribbon.resources.dll
+    ³   ³       ³           System.Windows.Input.Manipulations.resources.dll
+    ³   ³       ³           System.Xaml.resources.dll
+    ³   ³       ³           UIAutomationClient.resources.dll
+    ³   ³       ³           UIAutomationClientSideProviders.resources.dll
+    ³   ³       ³           UIAutomationProvider.resources.dll
+    ³   ³       ³           UIAutomationTypes.resources.dll
+    ³   ³       ³           WindowsBase.resources.dll
+    ³   ³       ³           
+    ³   ³       ÃÄÄÄzh-Hans
+    ³   ³       ³       Microsoft.CodeAnalysis.CSharp.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+    ³   ³       ³       Microsoft.CodeAnalysis.Workspaces.resources.dll
+    ³   ³       ³       
+    ³   ³       ÀÄÄÄzh-Hant
+    ³   ³               Microsoft.CodeAnalysis.CSharp.resources.dll
+    ³   ³               Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+    ³   ³               Microsoft.CodeAnalysis.resources.dll
+    ³   ³               Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+    ³   ³               Microsoft.CodeAnalysis.Workspaces.resources.dll
+    ³   ³               
+    ³   ÀÄÄÄRelease
+    ³       ÀÄÄÄnet10.0-windows
+    ÃÄÄÄCommands
+    ³       RelayCommand.cs
+    ³       
+    ÃÄÄÄConverters
+    ³       NullToBoolConverter.cs
+    ³       
+    ÃÄÄÄHelpers
+    ³       PasswordBoxBinding.cs
+    ³       
+    ÃÄÄÄobj
+    ³   ³   Presentation.csproj.EntityFrameworkCore.targets
+    ³   ³   Presentation.csproj.nuget.dgspec.json
+    ³   ³   Presentation.csproj.nuget.g.props
+    ³   ³   Presentation.csproj.nuget.g.targets
+    ³   ³   Presentation_0vbcbihl_wpftmp.csproj.nuget.dgspec.json
+    ³   ³   Presentation_0vbcbihl_wpftmp.csproj.nuget.g.props
+    ³   ³   Presentation_0vbcbihl_wpftmp.csproj.nuget.g.targets
+    ³   ³   Presentation_21qamsqw_wpftmp.csproj.nuget.dgspec.json
+    ³   ³   Presentation_21qamsqw_wpftmp.csproj.nuget.g.props
+    ³   ³   Presentation_21qamsqw_wpftmp.csproj.nuget.g.targets
+    ³   ³   Presentation_4r0sjcxz_wpftmp.csproj.nuget.dgspec.json
+    ³   ³   Presentation_4r0sjcxz_wpftmp.csproj.nuget.g.props
+    ³   ³   Presentation_4r0sjcxz_wpftmp.csproj.nuget.g.targets
+    ³   ³   Presentation_pfytuz0z_wpftmp.csproj.nuget.dgspec.json
+    ³   ³   Presentation_pfytuz0z_wpftmp.csproj.nuget.g.props
+    ³   ³   Presentation_pfytuz0z_wpftmp.csproj.nuget.g.targets
+    ³   ³   Presentation_runxlre3_wpftmp.csproj.nuget.dgspec.json
+    ³   ³   Presentation_runxlre3_wpftmp.csproj.nuget.g.props
+    ³   ³   Presentation_runxlre3_wpftmp.csproj.nuget.g.targets
+    ³   ³   Presentation_u0erlg4s_wpftmp.csproj.nuget.dgspec.json
+    ³   ³   Presentation_u0erlg4s_wpftmp.csproj.nuget.g.props
+    ³   ³   Presentation_u0erlg4s_wpftmp.csproj.nuget.g.targets
+    ³   ³   Presentation_uexdkmfb_wpftmp.csproj.nuget.dgspec.json
+    ³   ³   Presentation_uexdkmfb_wpftmp.csproj.nuget.g.props
+    ³   ³   Presentation_uexdkmfb_wpftmp.csproj.nuget.g.targets
+    ³   ³   project.assets.json
+    ³   ³   project.nuget.cache
+    ³   ³   
+    ³   ÃÄÄÄDebug
+    ³   ³   ÀÄÄÄnet10.0-windows
+    ³   ³       ³   .NETCoreApp,Version=v10.0.AssemblyAttributes.cs
+    ³   ³       ³   App.baml
+    ³   ³       ³   App.g.cs
+    ³   ³       ³   App.g.i.cs
+    ³   ³       ³   apphost.exe
+    ³   ³       ³   GeneratedInternalTypeHelper.g.cs
+    ³   ³       ³   GeneratedInternalTypeHelper.g.i.cs
+    ³   ³       ³   MainWindow.baml
+    ³   ³       ³   MainWindow.g.cs
+    ³   ³       ³   MainWindow.g.i.cs
+    ³   ³       ³   Presenta.BC777DBE.Up2Date
+    ³   ³       ³   Presentation.AssemblyInfo.cs
+    ³   ³       ³   Presentation.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation.assets.cache
+    ³   ³       ³   Presentation.csproj.AssemblyReference.cache
+    ³   ³       ³   Presentation.csproj.BuildWithSkipAnalyzers
+    ³   ³       ³   Presentation.csproj.CoreCompileInputs.cache
+    ³   ³       ³   Presentation.csproj.FileListAbsolute.txt
+    ³   ³       ³   Presentation.designer.deps.json
+    ³   ³       ³   Presentation.designer.runtimeconfig.json
+    ³   ³       ³   Presentation.dll
+    ³   ³       ³   Presentation.g.resources
+    ³   ³       ³   Presentation.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation.genruntimeconfig.cache
+    ³   ³       ³   Presentation.GlobalUsings.g.cs
+    ³   ³       ³   Presentation.pdb
+    ³   ³       ³   Presentation.sourcelink.json
+    ³   ³       ³   Presentation_1z1yvcxw_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_1z1yvcxw_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_1z1yvcxw_wpftmp.assets.cache
+    ³   ³       ³   Presentation_1z1yvcxw_wpftmp.csproj.BuildWithSkipAnalyzers
+    ³   ³       ³   Presentation_1z1yvcxw_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_1z1yvcxw_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_1z1yvcxw_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_21qamsqw_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_21qamsqw_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_21qamsqw_wpftmp.assets.cache
+    ³   ³       ³   Presentation_21qamsqw_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_21qamsqw_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_21qamsqw_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_2avjikl0_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_2avjikl0_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_2avjikl0_wpftmp.assets.cache
+    ³   ³       ³   Presentation_2avjikl0_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_2avjikl0_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_2avjikl0_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_2oror31x_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_2oror31x_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_2oror31x_wpftmp.assets.cache
+    ³   ³       ³   Presentation_2oror31x_wpftmp.csproj.BuildWithSkipAnalyzers
+    ³   ³       ³   Presentation_2oror31x_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_2oror31x_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_2oror31x_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_4ajvbexk_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_4ajvbexk_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_4ajvbexk_wpftmp.assets.cache
+    ³   ³       ³   Presentation_4ajvbexk_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_4ajvbexk_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_4ajvbexk_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_4cawsbwi_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_4cawsbwi_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_4cawsbwi_wpftmp.assets.cache
+    ³   ³       ³   Presentation_4cawsbwi_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_4cawsbwi_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_4cawsbwi_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_4cjs2vcb_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_4cjs2vcb_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_4cjs2vcb_wpftmp.assets.cache
+    ³   ³       ³   Presentation_4cjs2vcb_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_4cjs2vcb_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_4cjs2vcb_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_4le0mbp5_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_4le0mbp5_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_4le0mbp5_wpftmp.assets.cache
+    ³   ³       ³   Presentation_4le0mbp5_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_4le0mbp5_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_4le0mbp5_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_4r0sjcxz_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_4r0sjcxz_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_4r0sjcxz_wpftmp.assets.cache
+    ³   ³       ³   Presentation_4r0sjcxz_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_4r0sjcxz_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_4r0sjcxz_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_4sct5xoy_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_4sct5xoy_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_4sct5xoy_wpftmp.assets.cache
+    ³   ³       ³   Presentation_4sct5xoy_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_4sct5xoy_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_4sct5xoy_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_5g5oy1kk_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_5g5oy1kk_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_5g5oy1kk_wpftmp.assets.cache
+    ³   ³       ³   Presentation_5g5oy1kk_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_5g5oy1kk_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_5g5oy1kk_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_acanb4py_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_acanb4py_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_acanb4py_wpftmp.assets.cache
+    ³   ³       ³   Presentation_acanb4py_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_acanb4py_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_acanb4py_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_b2fxquf5_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_b2fxquf5_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_b2fxquf5_wpftmp.assets.cache
+    ³   ³       ³   Presentation_b2fxquf5_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_b2fxquf5_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_b2fxquf5_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_b5i5w3mo_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_b5i5w3mo_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_b5i5w3mo_wpftmp.assets.cache
+    ³   ³       ³   Presentation_b5i5w3mo_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_b5i5w3mo_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_b5i5w3mo_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_bfdagxqf_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_bfdagxqf_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_bfdagxqf_wpftmp.assets.cache
+    ³   ³       ³   Presentation_bfdagxqf_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_bfdagxqf_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_bfdagxqf_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_bfdsjl2a_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_bfdsjl2a_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_bfdsjl2a_wpftmp.assets.cache
+    ³   ³       ³   Presentation_bfdsjl2a_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_bfdsjl2a_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_bfdsjl2a_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_c3gt4lze_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_c3gt4lze_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_c3gt4lze_wpftmp.assets.cache
+    ³   ³       ³   Presentation_c3gt4lze_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_c3gt4lze_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_c3gt4lze_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_Content.g.cs
+    ³   ³       ³   Presentation_Content.g.i.cs
+    ³   ³       ³   Presentation_dhmrnw2p_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_dhmrnw2p_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_dhmrnw2p_wpftmp.assets.cache
+    ³   ³       ³   Presentation_dhmrnw2p_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_dhmrnw2p_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_dhmrnw2p_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_fvws2bxm_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_fvws2bxm_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_fvws2bxm_wpftmp.assets.cache
+    ³   ³       ³   Presentation_fvws2bxm_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_fvws2bxm_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_fvws2bxm_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_gmifcv2k_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_gmifcv2k_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_gmifcv2k_wpftmp.assets.cache
+    ³   ³       ³   Presentation_gmifcv2k_wpftmp.csproj.BuildWithSkipAnalyzers
+    ³   ³       ³   Presentation_gmifcv2k_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_gmifcv2k_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_gmifcv2k_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_gskqmhky_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_gskqmhky_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_gskqmhky_wpftmp.assets.cache
+    ³   ³       ³   Presentation_gskqmhky_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_gskqmhky_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_gskqmhky_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_gzrntxub_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_gzrntxub_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_gzrntxub_wpftmp.assets.cache
+    ³   ³       ³   Presentation_gzrntxub_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_gzrntxub_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_gzrntxub_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_hfehts22_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_hfehts22_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_hfehts22_wpftmp.assets.cache
+    ³   ³       ³   Presentation_hfehts22_wpftmp.csproj.BuildWithSkipAnalyzers
+    ³   ³       ³   Presentation_hfehts22_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_hfehts22_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_hfehts22_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_hzpnkaxm_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_hzpnkaxm_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_hzpnkaxm_wpftmp.assets.cache
+    ³   ³       ³   Presentation_hzpnkaxm_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_hzpnkaxm_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_hzpnkaxm_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_ipadjray_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_ipadjray_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_ipadjray_wpftmp.assets.cache
+    ³   ³       ³   Presentation_ipadjray_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_ipadjray_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_ipadjray_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_jiwc4qgm_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_jiwc4qgm_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_jiwc4qgm_wpftmp.assets.cache
+    ³   ³       ³   Presentation_jiwc4qgm_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_jiwc4qgm_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_jiwc4qgm_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_ka3hezpg_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_ka3hezpg_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_ka3hezpg_wpftmp.assets.cache
+    ³   ³       ³   Presentation_ka3hezpg_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_ka3hezpg_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_ka3hezpg_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_MarkupCompile.cache
+    ³   ³       ³   Presentation_MarkupCompile.i.cache
+    ³   ³       ³   Presentation_MarkupCompile.i.lref
+    ³   ³       ³   Presentation_MarkupCompile.lref
+    ³   ³       ³   Presentation_mccpr5lc_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_mccpr5lc_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_mccpr5lc_wpftmp.assets.cache
+    ³   ³       ³   Presentation_mccpr5lc_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_mccpr5lc_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_mccpr5lc_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_mgvhntoh_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_mgvhntoh_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_mgvhntoh_wpftmp.assets.cache
+    ³   ³       ³   Presentation_mgvhntoh_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_mgvhntoh_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_mgvhntoh_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_odeqjjei_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_odeqjjei_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_odeqjjei_wpftmp.assets.cache
+    ³   ³       ³   Presentation_odeqjjei_wpftmp.csproj.BuildWithSkipAnalyzers
+    ³   ³       ³   Presentation_odeqjjei_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_odeqjjei_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_odeqjjei_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_p44djtog_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_p44djtog_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_p44djtog_wpftmp.assets.cache
+    ³   ³       ³   Presentation_p44djtog_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_p44djtog_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_p44djtog_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_phxwjrdq_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_phxwjrdq_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_phxwjrdq_wpftmp.assets.cache
+    ³   ³       ³   Presentation_phxwjrdq_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_phxwjrdq_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_phxwjrdq_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_pjlx4x5f_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_pjlx4x5f_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_pjlx4x5f_wpftmp.assets.cache
+    ³   ³       ³   Presentation_pjlx4x5f_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_pjlx4x5f_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_pjlx4x5f_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_pta2wqjl_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_pta2wqjl_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_pta2wqjl_wpftmp.assets.cache
+    ³   ³       ³   Presentation_pta2wqjl_wpftmp.csproj.BuildWithSkipAnalyzers
+    ³   ³       ³   Presentation_pta2wqjl_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_pta2wqjl_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_pta2wqjl_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_runxlre3_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_runxlre3_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_runxlre3_wpftmp.assets.cache
+    ³   ³       ³   Presentation_runxlre3_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_runxlre3_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_runxlre3_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_rxmeronb_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_rxmeronb_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_rxmeronb_wpftmp.assets.cache
+    ³   ³       ³   Presentation_rxmeronb_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_rxmeronb_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_rxmeronb_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_sai2gu1s_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_sai2gu1s_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_sai2gu1s_wpftmp.assets.cache
+    ³   ³       ³   Presentation_sai2gu1s_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_sai2gu1s_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_sai2gu1s_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_uexdkmfb_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_uexdkmfb_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_uexdkmfb_wpftmp.assets.cache
+    ³   ³       ³   Presentation_uexdkmfb_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_uexdkmfb_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_uexdkmfb_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_updv4hqa_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_updv4hqa_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_updv4hqa_wpftmp.assets.cache
+    ³   ³       ³   Presentation_updv4hqa_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_updv4hqa_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_updv4hqa_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_v1broz5s_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_v1broz5s_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_v1broz5s_wpftmp.assets.cache
+    ³   ³       ³   Presentation_v1broz5s_wpftmp.csproj.BuildWithSkipAnalyzers
+    ³   ³       ³   Presentation_v1broz5s_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_v1broz5s_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_v1broz5s_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_vpxw0iys_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_vpxw0iys_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_vpxw0iys_wpftmp.assets.cache
+    ³   ³       ³   Presentation_vpxw0iys_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_vpxw0iys_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_vpxw0iys_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_vqnw3hwm_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_vqnw3hwm_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_vqnw3hwm_wpftmp.assets.cache
+    ³   ³       ³   Presentation_vqnw3hwm_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_vqnw3hwm_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_vqnw3hwm_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_wlz1ll5y_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_wlz1ll5y_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_wlz1ll5y_wpftmp.assets.cache
+    ³   ³       ³   Presentation_wlz1ll5y_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_wlz1ll5y_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_wlz1ll5y_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_xolvg5jc_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_xolvg5jc_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_xolvg5jc_wpftmp.assets.cache
+    ³   ³       ³   Presentation_xolvg5jc_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_xolvg5jc_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_xolvg5jc_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_ygrhpfle_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_ygrhpfle_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_ygrhpfle_wpftmp.assets.cache
+    ³   ³       ³   Presentation_ygrhpfle_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_ygrhpfle_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_ygrhpfle_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_ykyvbgxh_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_ykyvbgxh_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_ykyvbgxh_wpftmp.assets.cache
+    ³   ³       ³   Presentation_ykyvbgxh_wpftmp.csproj.BuildWithSkipAnalyzers
+    ³   ³       ³   Presentation_ykyvbgxh_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_ykyvbgxh_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_ykyvbgxh_wpftmp.sourcelink.json
+    ³   ³       ³   Presentation_z2momt5n_wpftmp.AssemblyInfo.cs
+    ³   ³       ³   Presentation_z2momt5n_wpftmp.AssemblyInfoInputs.cache
+    ³   ³       ³   Presentation_z2momt5n_wpftmp.assets.cache
+    ³   ³       ³   Presentation_z2momt5n_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³       ³   Presentation_z2momt5n_wpftmp.GlobalUsings.g.cs
+    ³   ³       ³   Presentation_z2momt5n_wpftmp.sourcelink.json
+    ³   ³       ³   
+    ³   ³       ÃÄÄÄref
+    ³   ³       ³       Presentation.dll
+    ³   ³       ³       
+    ³   ³       ÃÄÄÄrefint
+    ³   ³       ³       Presentation.dll
+    ³   ³       ³       
+    ³   ³       ÃÄÄÄViews
+    ³   ³       ³       ResidentFormView.baml
+    ³   ³       ³       ResidentFormView.g.cs
+    ³   ³       ³       ResidentFormView.g.i.cs
+    ³   ³       ³       ResidentListView.baml
+    ³   ³       ³       ResidentListView.g.cs
+    ³   ³       ³       ResidentListView.g.i.cs
+    ³   ³       ³       
+    ³   ³       ÀÄÄÄwin-x86
+    ³   ³           ³   .NETCoreApp,Version=v10.0.AssemblyAttributes.cs
+    ³   ³           ³   App.baml
+    ³   ³           ³   App.g.cs
+    ³   ³           ³   App.g.i.cs
+    ³   ³           ³   apphost.exe
+    ³   ³           ³   GeneratedInternalTypeHelper.g.cs
+    ³   ³           ³   GeneratedInternalTypeHelper.g.i.cs
+    ³   ³           ³   MainWindow.baml
+    ³   ³           ³   MainWindow.g.cs
+    ³   ³           ³   MainWindow.g.i.cs
+    ³   ³           ³   Presenta.BC777DBE.Up2Date
+    ³   ³           ³   Presentation.AssemblyInfo.cs
+    ³   ³           ³   Presentation.AssemblyInfoInputs.cache
+    ³   ³           ³   Presentation.assets.cache
+    ³   ³           ³   Presentation.csproj.AssemblyReference.cache
+    ³   ³           ³   Presentation.csproj.CoreCompileInputs.cache
+    ³   ³           ³   Presentation.csproj.FileListAbsolute.txt
+    ³   ³           ³   Presentation.deps.json
+    ³   ³           ³   Presentation.dll
+    ³   ³           ³   Presentation.g.resources
+    ³   ³           ³   Presentation.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³           ³   Presentation.genpublishdeps.cache
+    ³   ³           ³   Presentation.genruntimeconfig.cache
+    ³   ³           ³   Presentation.GlobalUsings.g.cs
+    ³   ³           ³   Presentation.pdb
+    ³   ³           ³   Presentation.sourcelink.json
+    ³   ³           ³   Presentation_bsseu0di_wpftmp.AssemblyInfo.cs
+    ³   ³           ³   Presentation_bsseu0di_wpftmp.AssemblyInfoInputs.cache
+    ³   ³           ³   Presentation_bsseu0di_wpftmp.assets.cache
+    ³   ³           ³   Presentation_bsseu0di_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³   ³           ³   Presentation_bsseu0di_wpftmp.GlobalUsings.g.cs
+    ³   ³           ³   Presentation_bsseu0di_wpftmp.sourcelink.json
+    ³   ³           ³   Presentation_Content.g.cs
+    ³   ³           ³   Presentation_Content.g.i.cs
+    ³   ³           ³   Presentation_MarkupCompile.cache
+    ³   ³           ³   Presentation_MarkupCompile.lref
+    ³   ³           ³   PublishOutputs.53f6fa938e.txt
+    ³   ³           ³   
+    ³   ³           ÃÄÄÄref
+    ³   ³           ³       Presentation.dll
+    ³   ³           ³       
+    ³   ³           ÃÄÄÄrefint
+    ³   ³           ³       Presentation.dll
+    ³   ³           ³       
+    ³   ³           ÀÄÄÄViews
+    ³   ³                   ResidentFormView.baml
+    ³   ³                   ResidentFormView.g.cs
+    ³   ³                   ResidentFormView.g.i.cs
+    ³   ³                   ResidentListView.baml
+    ³   ³                   ResidentListView.g.cs
+    ³   ³                   ResidentListView.g.i.cs
+    ³   ³                   
+    ³   ÃÄÄÄpublish
+    ³   ³   ÀÄÄÄwin-x86
+    ³   ³           Presentation.csproj.nuget.dgspec.json
+    ³   ³           Presentation.csproj.nuget.g.props
+    ³   ³           Presentation.csproj.nuget.g.targets
+    ³   ³           project.assets.json
+    ³   ³           project.nuget.cache
+    ³   ³           
+    ³   ÀÄÄÄRelease
+    ³       ÀÄÄÄnet10.0-windows
+    ³           ³   .NETCoreApp,Version=v10.0.AssemblyAttributes.cs
+    ³           ³   App.g.cs
+    ³           ³   App.g.i.cs
+    ³           ³   GeneratedInternalTypeHelper.g.cs
+    ³           ³   GeneratedInternalTypeHelper.g.i.cs
+    ³           ³   MainWindow.baml
+    ³           ³   MainWindow.g.cs
+    ³           ³   MainWindow.g.i.cs
+    ³           ³   Presentation.AssemblyInfo.cs
+    ³           ³   Presentation.AssemblyInfoInputs.cache
+    ³           ³   Presentation.assets.cache
+    ³           ³   Presentation.csproj.AssemblyReference.cache
+    ³           ³   Presentation.csproj.FileListAbsolute.txt
+    ³           ³   Presentation.GeneratedMSBuildEditorConfig.editorconfig
+    ³           ³   Presentation.GlobalUsings.g.cs
+    ³           ³   Presentation_0vbcbihl_wpftmp.AssemblyInfo.cs
+    ³           ³   Presentation_0vbcbihl_wpftmp.AssemblyInfoInputs.cache
+    ³           ³   Presentation_0vbcbihl_wpftmp.assets.cache
+    ³           ³   Presentation_0vbcbihl_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³           ³   Presentation_0vbcbihl_wpftmp.GlobalUsings.g.cs
+    ³           ³   Presentation_0vbcbihl_wpftmp.sourcelink.json
+    ³           ³   Presentation_Content.g.cs
+    ³           ³   Presentation_Content.g.i.cs
+    ³           ³   Presentation_MarkupCompile.cache
+    ³           ³   Presentation_MarkupCompile.i.cache
+    ³           ³   Presentation_MarkupCompile.i.lref
+    ³           ³   Presentation_MarkupCompile.lref
+    ³           ³   Presentation_pfytuz0z_wpftmp.AssemblyInfo.cs
+    ³           ³   Presentation_pfytuz0z_wpftmp.AssemblyInfoInputs.cache
+    ³           ³   Presentation_pfytuz0z_wpftmp.assets.cache
+    ³           ³   Presentation_pfytuz0z_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³           ³   Presentation_pfytuz0z_wpftmp.GlobalUsings.g.cs
+    ³           ³   Presentation_pfytuz0z_wpftmp.sourcelink.json
+    ³           ³   Presentation_u0erlg4s_wpftmp.AssemblyInfo.cs
+    ³           ³   Presentation_u0erlg4s_wpftmp.AssemblyInfoInputs.cache
+    ³           ³   Presentation_u0erlg4s_wpftmp.assets.cache
+    ³           ³   Presentation_u0erlg4s_wpftmp.GeneratedMSBuildEditorConfig.editorconfig
+    ³           ³   Presentation_u0erlg4s_wpftmp.GlobalUsings.g.cs
+    ³           ³   Presentation_u0erlg4s_wpftmp.sourcelink.json
+    ³           ³   
+    ³           ÃÄÄÄref
+    ³           ÃÄÄÄrefint
+    ³           ÀÄÄÄViews
+    ³                   ResidentFormView.baml
+    ³                   ResidentFormView.g.cs
+    ³                   ResidentFormView.g.i.cs
+    ³                   ResidentListView.baml
+    ³                   ResidentListView.g.cs
+    ³                   ResidentListView.g.i.cs
+    ³                   
+    ÃÄÄÄProperties
+    ³   ÀÄÄÄPublishProfiles
+    ³           FolderProfile.pubxml
+    ³           FolderProfile.pubxml.user
+    ³           
+    ÃÄÄÄResources
+    ÃÄÄÄServices
+    ³       ImageStorageService.cs
+    ³       OracleOicSSL.cs
+    ³       QrStorageService.cs
+    ³       
+    ÃÄÄÄViewModels
+    ³       BaseViewModel.cs
+    ³       ResidentFormVM.cs
+    ³       ResidentListVM.cs
+    ³       
+    ÀÄÄÄViews
+            LoginViewModel.cs
+            ResidentFormView.xaml
+            ResidentFormView.xaml.cs
+            ResidentListView.xaml
+            ResidentListView.xaml.cs
+            

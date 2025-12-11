@@ -9,6 +9,8 @@ using Core.Interfaces;
 using Microsoft.Win32;
 using Presentation.Commands;
 using Presentation.Services;
+using Core.DTOs;
+
 
 namespace Presentation.ViewModels
 {
@@ -126,7 +128,7 @@ namespace Presentation.ViewModels
             {
                 Mensaje = string.Empty;
 
-                // 1) Save/replace photo on disk and set FotoPath (Core only stores the path)
+                // 1) Save/replace photo on disk and set FotoPath
                 if (_newPhotoBytes != null && _newPhotoBytes.Length > 0)
                 {
                     Item.FotoPath = _images.SaveOrReplace(Item.Cedula, _newPhotoBytes, Item.FotoPath);
@@ -153,7 +155,8 @@ namespace Presentation.ViewModels
                     return;
                 }
 
-                // optional: clear in-memory bytes after success
+
+                // 5) optional: clear in-memory bytes after success
                 _newPhotoBytes = null;
 
                 CerrarVentana(true);
@@ -163,6 +166,7 @@ namespace Presentation.ViewModels
                 Mensaje = ex.Message;
             }
         }
+
 
         private void CerrarVentana(bool dialogResult)
         {

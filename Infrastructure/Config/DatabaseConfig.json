@@ -1,7 +1,7 @@
 {
   "DatabaseSettings": {
-    "ConnectionString": "Server=localhost\\SQLEXPRESS;Database=ResidentesTabogaDB;Trusted_Connection=True;TrustServerCertificate=True;",
-    "Provider": "SqlServer",
+    "ConnectionString": "Data Source=ResidentesLite.db",
+    "Provider": "Sqlite",
     "MaxRetryCount": 3,
     "CommandTimeout": 30
   }

@@ -12,26 +12,32 @@ namespace Infrastructure.Data
             try
             {
                 string provider = ConfigHelper.GetProvider();
-                string connectionString = ConfigHelper.GetConnectionString();
-
                 var optionsBuilder = new DbContextOptionsBuilder<AppDbContext>();
 
                 if (provider.Equals("Sqlite", StringComparison.OrdinalIgnoreCase))
-                    optionsBuilder.UseSqlite(connectionString);
-                else
-                    optionsBuilder.UseSqlServer(connectionString);
-
+                {
+                    var dbPath = Path.Combine(AppContext.BaseDirectory, "ResidentesLite.db");
+                    var connectionString = $"Data Source={dbPath}";
 #if DEBUG
-                Console.WriteLine($"[AppDbContextFactory] Usando proveedor: {provider}");
-                Console.WriteLine($"[AppDbContextFactory] Cadena: {connectionString}");
+                    Console.WriteLine($"[AppDbContextFactory] Usando proveedor: {provider}");
+                    Console.WriteLine($"[AppDbContextFactory] Cadena: {connectionString}");
 #endif
+                    optionsBuilder.UseSqlite(connectionString);
+                }
+                else
+                {
+                    var connectionString = ConfigHelper.GetConnectionString();
+                    optionsBuilder.UseSqlServer(connectionString);
+                }
 
                 return new AppDbContext(optionsBuilder.Options);
             }
             catch (Exception ex)
             {
-                throw new InvalidOperationException($"Error al crear el contexto de base de datos: {ex.Message}", ex);
+                throw new InvalidOperationException(
+                    $"Error al crear el contexto de base de datos: {ex.Message}", ex);
             }
         }
     }
+
 }

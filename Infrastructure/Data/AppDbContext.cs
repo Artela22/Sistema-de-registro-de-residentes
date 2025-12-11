@@ -1,7 +1,7 @@
-using Core.Entities;
+ï»¿using System.IO;
 using Microsoft.EntityFrameworkCore;
 using Infrastructure.Helpers;
-using System;
+using Core.Entities;
 
 namespace Infrastructure.Data
 {
@@ -20,27 +20,37 @@ namespace Infrastructure.Data
                 try
                 {
                     string provider = ConfigHelper.GetProvider();
-                    string connectionString = ConfigHelper.GetConnectionString();
 
                     if (provider.Equals("Sqlite", StringComparison.OrdinalIgnoreCase))
-                        optionsBuilder.UseSqlite(connectionString);
+                    {
+                        
+                        var dbPath = Path.Combine(AppContext.BaseDirectory, "ResidentesLite.db");
+#if DEBUG
+                        Console.WriteLine($"[AppDbContext] DB path: {dbPath}");
+#endif
+                        optionsBuilder.UseSqlite($"Data Source={dbPath}");
+                    }
                     else
+                    {
+                        
+                        string connectionString = ConfigHelper.GetConnectionString();
                         optionsBuilder.UseSqlServer(connectionString);
+                    }
                 }
                 catch (Exception ex)
                 {
-                    throw new InvalidOperationException($"Error al configurar la base de datos: {ex.Message}", ex);
+                    throw new InvalidOperationException(
+                        $"Error al configurar la base de datos: {ex.Message}", ex);
                 }
             }
         }
 
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // Tablas
             modelBuilder.Entity<RegistroResidente>().ToTable("RegistroResidentes");
             modelBuilder.Entity<ControlUsuario>().ToTable("ControlUsuarios");
 
-            // Índices y restricciones
             modelBuilder.Entity<ControlUsuario>()
                 .HasIndex(u => u.usr_NombreCuenta)
                 .IsUnique()
