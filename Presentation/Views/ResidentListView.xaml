@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <UserControl x:Class="Presentation.Views.ResidentListView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -7,7 +7,7 @@
              mc:Ignorable="d" d:DesignHeight="600" d:DesignWidth="900">
     <Grid Margin="12">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="300"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
@@ -16,14 +16,15 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
             <!-- Buscador -->
             <DockPanel Grid.Row="0" Margin="0,0,0,10">
-                <TextBox Width="240"
+                <TextBox Width="280"
                          Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
-                         ToolTip="Buscar por apellido (prefijo)"/>
+                         ToolTip="Buscar por cedula, nombre, apellido, telefono o correo"/>
             </DockPanel>
 
             <!-- Botones verticales -->
@@ -38,18 +39,36 @@
                 <Button Content="Refrescar" Padding="10,6" Command="{Binding RefreshCommand}"/>
             </StackPanel>
 
+            <!-- Escaneo / validacion QR -->
+            <Border Grid.Row="2" BorderBrush="#DDDDDD" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+                <StackPanel>
+                    <TextBlock Text="Validación por QR" FontWeight="Bold" Margin="0,0,0,8"/>
+                    <TextBox Text="{Binding QrScanInput, UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="Escanea con lector o pega el contenido del QR"
+                             Margin="0,0,0,8"/>
+                    <WrapPanel>
+                        <Button Content="Validar" Padding="10,4" Command="{Binding ValidateQrCommand}" Margin="0,0,8,0"/>
+                        <Button Content="Escanear imagen" Padding="10,4" Command="{Binding ScanQrImageCommand}"/>
+                    </WrapPanel>
+                    <TextBlock Text="{Binding QrValidationMessage}" Margin="0,8,0,0" TextWrapping="Wrap">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="#B00020"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding QrValidationSuccess}" Value="True">
+                                        <Setter Property="Foreground" Value="#1B5E20"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
             <!-- Lista -->
-            <ListView Grid.Row="2"
+            <ListView Grid.Row="3"
                       ItemsSource="{Binding Items}"
-                      SelectedItem="{Binding SelectedItem, Mode=TwoWay}" Margin="0,60,-3,-1" RenderTransformOrigin="0.5,0.5">
-                <ListView.RenderTransform>
-                    <TransformGroup>
-                        <ScaleTransform/>
-                        <SkewTransform AngleY="-0.287"/>
-                        <RotateTransform/>
-                        <TranslateTransform Y="-1.495"/>
-                    </TransformGroup>
-                </ListView.RenderTransform>
+                      SelectedItem="{Binding SelectedItem, Mode=TwoWay}">
                 <ListView.View>
                     <GridView>
                         <GridViewColumn Header="Cedula"   Width="90"  DisplayMemberBinding="{Binding Cedula}"/>
@@ -71,7 +90,7 @@
                 </Grid.RowDefinitions>
 
                 <TextBlock Text="Vista previa del residente seleccionado"
-                           FontWeight="Bold" FontSize="16" Margin="151,2,102,10"/>
+                           FontWeight="Bold" FontSize="16" Margin="0,2,0,10"/>
 
                 <Grid Grid.Row="1">
                     <Grid.ColumnDefinitions>
@@ -79,7 +98,6 @@
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
 
-                    <!-- Datos -->
                     <StackPanel Grid.Column="0" Margin="0,0,16,0">
                         <TextBlock Text="{Binding SelectedItem.Cedula}"   FontSize="14"/>
                         <TextBlock Text="{Binding SelectedItem.Nombre}"   FontSize="14"/>
@@ -91,15 +109,13 @@
                         <TextBlock Text="{Binding SelectedItem.Observaciones}" TextWrapping="Wrap" />
                     </StackPanel>
 
-                    <!-- Preview de Foto + QR -->
-                    <StackPanel Grid.Column="1" Margin="0,0,0,0">
-                        <!-- Foto -->
+                    <StackPanel Grid.Column="1">
                         <TextBlock Text="Foto" FontWeight="Bold" Margin="0,0,0,6"/>
                         <Border BorderBrush="#EEEEEE" BorderThickness="1" Padding="6" CornerRadius="6" Background="#FAFAFA" Height="220">
                             <Grid>
                                 <Image Source="{Binding PreviewFoto}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
                                 <TextBlock Text="Foto no disponible"
-										   HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#999999">
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#999999">
                                     <TextBlock.Style>
                                         <Style TargetType="TextBlock">
                                             <Setter Property="Visibility" Value="Collapsed"/>
@@ -116,13 +132,12 @@
 
                         <Separator Margin="0,12,0,12"/>
 
-                        <!-- QR -->
-                        <TextBlock Text="Código QR" FontWeight="Bold" Margin="0,0,0,6"/>
+                        <TextBlock Text="Codigo QR" FontWeight="Bold" Margin="0,0,0,6"/>
                         <Border BorderBrush="#EEEEEE" BorderThickness="1" Padding="6" CornerRadius="6" Background="#FAFAFA" Height="220">
                             <Grid>
                                 <Image Source="{Binding PreviewQr}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
                                 <TextBlock Text="QR no disponible"
-										   HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#999999">
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#999999">
                                     <TextBlock.Style>
                                         <Style TargetType="TextBlock">
                                             <Setter Property="Visibility" Value="Collapsed"/>
@@ -137,7 +152,6 @@
                             </Grid>
                         </Border>
                     </StackPanel>
-
                 </Grid>
             </Grid>
         </Border>
