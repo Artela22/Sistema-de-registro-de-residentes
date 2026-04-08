@@ -6,19 +6,20 @@ using System.Windows;
 using System.Windows.Input;
 using Core.DTOs;
 using Core.Interfaces;
+using Microsoft.Win32;
 using Presentation.Commands;
+using Presentation.Services;
 using Presentation.Views;
 using System.Windows.Media.Imaging;
-using Presentation.Services;
-
 
 namespace Presentation.ViewModels
 {
     public class ResidentListVM : BaseViewModel
     {
         private readonly IResidentServiceDto _svc;
-
         private readonly ImageStorageService _images = new();
+        private readonly QrScannerService _qrScanner = new();
+        private readonly QrSecurityService _qrSecurity = new();
 
         private BitmapImage? _previewFoto;
         public BitmapImage? PreviewFoto
@@ -34,8 +35,8 @@ namespace Presentation.ViewModels
             set { _previewQr = value; OnPropertyChanged(); }
         }
 
-
         public ObservableCollection<ResidenteDTO> Items { get; } = new();
+
         private ResidenteDTO? _selectedItem;
         public ResidenteDTO? SelectedItem
         {
@@ -46,10 +47,8 @@ namespace Presentation.ViewModels
                 OnPropertyChanged();
                 ((RelayCommand)EditCommand).RaiseCanExecuteChanged();
                 ((RelayCommand)DeleteCommand).RaiseCanExecuteChanged();
-
-                _ = LoadPreviewAsync(); // NUEVO: carga foto/QR al cambiar seleccion
+                _ = LoadPreviewAsync();
             }
-
         }
 
         private string _searchText = string.Empty;
@@ -59,11 +58,34 @@ namespace Presentation.ViewModels
             set { _searchText = value; OnPropertyChanged(); _ = BuscarAsync(); }
         }
 
+        private string _qrScanInput = string.Empty;
+        public string QrScanInput
+        {
+            get => _qrScanInput;
+            set { _qrScanInput = value; OnPropertyChanged(); }
+        }
+
+        private string _qrValidationMessage = "Escanea un QR o carga una imagen para validar.";
+        public string QrValidationMessage
+        {
+            get => _qrValidationMessage;
+            set { _qrValidationMessage = value; OnPropertyChanged(); }
+        }
+
+        private bool _qrValidationSuccess;
+        public bool QrValidationSuccess
+        {
+            get => _qrValidationSuccess;
+            set { _qrValidationSuccess = value; OnPropertyChanged(); }
+        }
+
         public ICommand AddCommand { get; }
         public ICommand EditCommand { get; }
         public ICommand DeleteCommand { get; }
         public ICommand BackupCommand { get; }
         public ICommand RefreshCommand { get; }
+        public ICommand ValidateQrCommand { get; }
+        public ICommand ScanQrImageCommand { get; }
 
         public ResidentListVM(IResidentServiceDto svc)
         {
@@ -74,6 +96,8 @@ namespace Presentation.ViewModels
             DeleteCommand = new RelayCommand(async _ => await EliminarAsync(), _ => SelectedItem != null);
             BackupCommand = new RelayCommand(_ => GenerarBackup(), _ => Items.Any());
             RefreshCommand = new RelayCommand(async _ => await CargarAsync());
+            ValidateQrCommand = new RelayCommand(async _ => await ValidarQrAsync());
+            ScanQrImageCommand = new RelayCommand(async _ => await EscanearImagenQrAsync());
 
             _ = CargarAsync();
         }
@@ -85,8 +109,6 @@ namespace Presentation.ViewModels
                 Items.Clear();
                 var data = await _svc.ListarAsync();
                 foreach (var d in data) Items.Add(d);
-
-                // NUEVO: recarga preview de seleccionado actual (si aplica)
                 _ = LoadPreviewAsync();
             }
             catch (Exception ex)
@@ -95,35 +117,24 @@ namespace Presentation.ViewModels
             }
         }
 
-
         private async Task BuscarAsync()
         {
             try
             {
                 var q = SearchText?.Trim();
-                IEnumerable<ResidenteDTO> data;
-
-                if (string.IsNullOrWhiteSpace(q))
-                {
-                    data = await _svc.ListarAsync();
-                }
-                else
-                {
-                    // NUEVO: busqueda unificada (cedula, nombre, apellido, telefono, correo)
-                    data = await _svc.BuscarAsync(q);
-                }
+                var data = string.IsNullOrWhiteSpace(q)
+                    ? await _svc.ListarAsync()
+                    : await _svc.BuscarAsync(q);
 
                 Items.Clear();
                 foreach (var d in data) Items.Add(d);
 
-                // Refresca preview si el seleccionado ya no está en la lista
                 if (SelectedItem != null && !Items.Any(x => x.Cedula == SelectedItem.Cedula))
                 {
                     SelectedItem = Items.FirstOrDefault();
                 }
                 else
                 {
-                    // Aun cuando siga seleccionado, recarga preview por si rutas cambiaron
                     _ = LoadPreviewAsync();
                 }
             }
@@ -132,7 +143,6 @@ namespace Presentation.ViewModels
                 MessageBox.Show($"Error en la busqueda: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
-
 
         private async Task AgregarAsync()
         {
@@ -178,7 +188,7 @@ namespace Presentation.ViewModels
         {
             if (SelectedItem is null) return;
 
-            var r = MessageBox.Show($"¿Eliminar a {SelectedItem.Nombre} {SelectedItem.Apellido}?",
+            var r = MessageBox.Show($"Â¿Eliminar a {SelectedItem.Nombre} {SelectedItem.Apellido}?",
                                     "Confirmar", MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (r != MessageBoxResult.Yes) return;
 
@@ -194,8 +204,7 @@ namespace Presentation.ViewModels
 
         private void GenerarBackup()
         {
-            // Placeholder para módulo EXPORTS (Día 5–6)
-            MessageBox.Show("Función de Backup Excel se implementará en el módulo EXPORTS.", "Info",
+            MessageBox.Show("Funcion de Backup Excel se implementara en el modulo EXPORTS.", "Info",
                 MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
@@ -209,7 +218,6 @@ namespace Presentation.ViewModels
                 var sel = SelectedItem;
                 if (sel == null) return;
 
-                // Re-consulta para asegurar que FotoPath/QrCodePath esten actualizados
                 var dto = await _svc.ObtenerPorCedulaAsync(sel.Cedula);
                 if (dto == null) return;
 
@@ -218,9 +226,83 @@ namespace Presentation.ViewModels
             }
             catch
             {
-                // no lanzar excepcion a UI; deja preview en null si falla
+                // Silencioso: deja preview en null si falla
             }
         }
 
+        private async Task EscanearImagenQrAsync()
+        {
+            try
+            {
+                var ofd = new OpenFileDialog
+                {
+                    Filter = "Imagenes|*.png;*.jpg;*.jpeg;*.bmp;*.webp",
+                    Title = "Seleccionar imagen con codigo QR"
+                };
+
+                if (ofd.ShowDialog() != true) return;
+
+                var qrText = _qrScanner.DecodeFromImage(ofd.FileName);
+                if (string.IsNullOrWhiteSpace(qrText))
+                {
+                    QrValidationSuccess = false;
+                    QrValidationMessage = "No se detecto un codigo QR valido en la imagen.";
+                    return;
+                }
+
+                QrScanInput = qrText.Trim();
+                await ValidarQrAsync();
+            }
+            catch (Exception ex)
+            {
+                QrValidationSuccess = false;
+                QrValidationMessage = "No se pudo escanear la imagen.";
+            }
+        }
+
+        private async Task ValidarQrAsync()
+        {
+            var raw = QrScanInput?.Trim() ?? string.Empty;
+            if (string.IsNullOrWhiteSpace(raw))
+            {
+                QrValidationSuccess = false;
+                QrValidationMessage = "Debes escanear o pegar un contenido QR.";
+                return;
+            }
+
+            if (raw.Length > 600)
+            {
+                QrValidationSuccess = false;
+                QrValidationMessage = "Contenido QR demasiado largo.";
+                return;
+            }
+
+            if (!_qrSecurity.TryValidatePayload(raw, out var cedula, out var payloadError))
+            {
+                QrValidationSuccess = false;
+                QrValidationMessage = $"QR invalido: {payloadError}";
+                return;
+            }
+
+            var residente = await _svc.ObtenerPorCedulaAsync(cedula);
+            if (residente == null)
+            {
+                QrValidationSuccess = false;
+                QrValidationMessage = $"QR valido pero no existe residente con cedula {cedula}.";
+                return;
+            }
+
+            QrValidationSuccess = true;
+            QrValidationMessage = $"Residente valido: {residente.Nombre} {residente.Apellido} ({residente.Cedula}).";
+
+            var enLista = Items.FirstOrDefault(x => x.Cedula == residente.Cedula);
+            if (enLista == null)
+            {
+                Items.Insert(0, residente);
+                enLista = residente;
+            }
+
+            SelectedItem = enLista;
+        }
     }
 }

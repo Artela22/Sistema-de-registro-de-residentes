@@ -20,6 +20,7 @@ namespace Presentation.ViewModels
         // New: local services for photo and QR storage
         private readonly ImageStorageService _images = new();
         private readonly QrStorageService _qr = new();
+        private readonly QrSecurityService _qrSecurity = new();
 
         // New: in-memory photo bytes selected by the user (not sent to Core)
         private byte[]? _newPhotoBytes;
@@ -138,7 +139,7 @@ namespace Presentation.ViewModels
                     if (!string.IsNullOrWhiteSpace(Item.QrCodePath))
                         _qr.DeleteIfExists(Item.QrCodePath); // optional cleanup
 
-                    var payload = $"RES|{Item.Cedula}";
+                    var payload = _qrSecurity.CreateSignedPayload(Item.Cedula);
                     Item.QrCodePath = _qr.GenerateAndSave(Item.Cedula, payload);
                 }
 
@@ -179,4 +180,3 @@ namespace Presentation.ViewModels
         }
     }
 }
-
